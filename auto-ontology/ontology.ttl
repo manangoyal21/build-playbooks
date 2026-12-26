@@ -1,0 +1,28 @@
+@prefix ont: <https://example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ont:Customer a owl:Class ; rdfs:comment "A buyer who places orders and owns payment methods." .
+ont:Order a owl:Class ; rdfs:comment "A purchase request placed by a customer for products." .
+ont:Invoice a owl:Class ; rdfs:comment "A billing document generated for a customer order." .
+ont:Product a owl:Class ; rdfs:comment "An item sold to customers through an order." .
+ont:PhysicalItem a owl:Class ; rdfs:comment "A tangible product type mutually exclusive with digital items." .
+ont:DigitalItem a owl:Class ; rdfs:comment "An electronic product type mutually exclusive with physical items." .
+ont:DigitalGiftCard a owl:Class ; rdfs:comment "A digital item delivered electronically to a customer." .
+ont:Transaction a owl:Class ; rdfs:comment "A financial record of money movement for an order." .
+ont:Charge a owl:Class ; rdfs:comment "A transaction subtype funded by a customer payment method." .
+ont:Refund a owl:Class ; rdfs:comment "A transaction subtype reversing a charge for an order." .
+ont:PaymentMethod a owl:Class ; rdfs:comment "A funding instrument owned by a customer to pay charges." .
+ont:PhysicalItem rdfs:subClassOf ont:Product .
+ont:DigitalItem rdfs:subClassOf ont:Product .
+ont:DigitalGiftCard rdfs:subClassOf ont:DigitalItem .
+ont:Charge rdfs:subClassOf ont:Transaction .
+ont:Refund rdfs:subClassOf ont:Transaction .
+ont:PhysicalItem owl:disjointWith ont:DigitalItem .
+ont:places a owl:ObjectProperty ; rdfs:domain ont:Customer ; rdfs:range ont:Order .
+ont:includes a owl:ObjectProperty ; rdfs:domain ont:Order ; rdfs:range ont:Product .
+ont:generates a owl:ObjectProperty ; rdfs:domain ont:Order ; rdfs:range ont:Invoice .
+ont:owns a owl:ObjectProperty ; rdfs:domain ont:Customer ; rdfs:range ont:PaymentMethod .
+ont:funds a owl:ObjectProperty ; rdfs:domain ont:PaymentMethod ; rdfs:range ont:Charge .
+ont:reverses a owl:ObjectProperty ; rdfs:domain ont:Refund ; rdfs:range ont:Charge .
+ont:referencesOrder a owl:ObjectProperty ; rdfs:domain ont:Refund ; rdfs:range ont:Order .

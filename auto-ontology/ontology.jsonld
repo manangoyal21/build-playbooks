@@ -1,0 +1,223 @@
+{
+  "@context": {
+    "ont": "https://example.org/ontology#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "prov": "http://www.w3.org/ns/prov#"
+  },
+  "@graph": [
+    {
+      "@id": "ont:Customer",
+      "@type": "owl:Class",
+      "rdfs:comment": "A buyer who places orders and owns payment methods.",
+      "prov:wasDerivedFrom": [
+        "P1",
+        "P5"
+      ]
+    },
+    {
+      "@id": "ont:Order",
+      "@type": "owl:Class",
+      "rdfs:comment": "A purchase request placed by a customer for products.",
+      "prov:wasDerivedFrom": [
+        "P1"
+      ]
+    },
+    {
+      "@id": "ont:Invoice",
+      "@type": "owl:Class",
+      "rdfs:comment": "A billing document generated for a customer order.",
+      "prov:wasDerivedFrom": [
+        "P1"
+      ]
+    },
+    {
+      "@id": "ont:Product",
+      "@type": "owl:Class",
+      "rdfs:comment": "An item sold to customers through an order.",
+      "prov:wasDerivedFrom": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "@id": "ont:PhysicalItem",
+      "@type": "owl:Class",
+      "rdfs:comment": "A tangible product type mutually exclusive with digital items.",
+      "prov:wasDerivedFrom": [
+        "P2"
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "ont:Product"
+        }
+      ],
+      "owl:disjointWith": [
+        {
+          "@id": "ont:DigitalItem"
+        }
+      ]
+    },
+    {
+      "@id": "ont:DigitalItem",
+      "@type": "owl:Class",
+      "rdfs:comment": "An electronic product type mutually exclusive with physical items.",
+      "prov:wasDerivedFrom": [
+        "P2"
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "ont:Product"
+        }
+      ]
+    },
+    {
+      "@id": "ont:DigitalGiftCard",
+      "@type": "owl:Class",
+      "rdfs:comment": "A digital item delivered electronically to a customer.",
+      "prov:wasDerivedFrom": [
+        "P3"
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "ont:DigitalItem"
+        }
+      ]
+    },
+    {
+      "@id": "ont:Transaction",
+      "@type": "owl:Class",
+      "rdfs:comment": "A financial record of money movement for an order.",
+      "prov:wasDerivedFrom": [
+        "P4"
+      ]
+    },
+    {
+      "@id": "ont:Charge",
+      "@type": "owl:Class",
+      "rdfs:comment": "A transaction subtype funded by a customer payment method.",
+      "prov:wasDerivedFrom": [
+        "P4",
+        "P5"
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "ont:Transaction"
+        }
+      ]
+    },
+    {
+      "@id": "ont:Refund",
+      "@type": "owl:Class",
+      "rdfs:comment": "A transaction subtype reversing a charge for an order.",
+      "prov:wasDerivedFrom": [
+        "P4",
+        "P6"
+      ],
+      "rdfs:subClassOf": [
+        {
+          "@id": "ont:Transaction"
+        }
+      ]
+    },
+    {
+      "@id": "ont:PaymentMethod",
+      "@type": "owl:Class",
+      "rdfs:comment": "A funding instrument owned by a customer to pay charges.",
+      "prov:wasDerivedFrom": [
+        "P5"
+      ]
+    },
+    {
+      "@id": "ont:places",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "ont:Customer"
+      },
+      "rdfs:range": {
+        "@id": "ont:Order"
+      },
+      "prov:wasDerivedFrom": [
+        "P1"
+      ]
+    },
+    {
+      "@id": "ont:includes",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "ont:Order"
+      },
+      "rdfs:range": {
+        "@id": "ont:Product"
+      },
+      "prov:wasDerivedFrom": [
+        "P1"
+      ]
+    },
+    {
+      "@id": "ont:generates",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "ont:Order"
+      },
+      "rdfs:range": {
+        "@id": "ont:Invoice"
+      },
+      "prov:wasDerivedFrom": [
+        "P1"
+      ]
+    },
+    {
+      "@id": "ont:owns",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "ont:Customer"
+      },
+      "rdfs:range": {
+        "@id": "ont:PaymentMethod"
+      },
+      "prov:wasDerivedFrom": [
+        "P5"
+      ]
+    },
+    {
+      "@id": "ont:funds",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "ont:PaymentMethod"
+      },
+      "rdfs:range": {
+        "@id": "ont:Charge"
+      },
+      "prov:wasDerivedFrom": [
+        "P5"
+      ]
+    },
+    {
+      "@id": "ont:reverses",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "ont:Refund"
+      },
+      "rdfs:range": {
+        "@id": "ont:Charge"
+      },
+      "prov:wasDerivedFrom": [
+        "P6"
+      ]
+    },
+    {
+      "@id": "ont:referencesOrder",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "ont:Refund"
+      },
+      "rdfs:range": {
+        "@id": "ont:Order"
+      },
+      "prov:wasDerivedFrom": [
+        "P6"
+      ]
+    }
+  ]
+}
