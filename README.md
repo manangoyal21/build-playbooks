@@ -46,4 +46,4 @@ See [`TELEMETRY.md`](build-playbooks/TELEMETRY.md) for what the plugin records o
 
 ## License
 
-`build-playbooks/` is under the [MIT License](build-playbooks/LICENSE). The papers it quotes belong to their authors and keep their own licenses, listed in [`PAPER-SOURCES.md`](build-playbooks/registry/PAPER-SOURCES.md). No license has been set for the rest of the repository.
+`build-playbooks/` and `auto-ontology/` are under the MIT License ([plugin](build-playbooks/LICENSE), [prototype](auto-ontology/LICENSE)). The papers it quotes belong to their authors and keep their own licenses, listed in [`PAPER-SOURCES.md`](build-playbooks/registry/PAPER-SOURCES.md).
