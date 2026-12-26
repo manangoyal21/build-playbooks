@@ -1,10 +1,10 @@
 """Install paper-skills as a local Antigravity plugin with resolved machine-local paths.
 
 Python 3.9 standard library only. Copies the plugin bundle to ~/.gemini/config/plugins/paper-skills,
-writes mcp_config.json with absolute paths for this machine, and initializes ~/paper-skills.
+writes mcp_config.json with absolute paths for this machine, and initializes ~/build-playbooks.
 
   python3 -I scripts/install.py
-  python3 -I scripts/install.py --home ~/paper-skills
+  python3 -I scripts/install.py --home ~/build-playbooks
 """
 import argparse
 import json

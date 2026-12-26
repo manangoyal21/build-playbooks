@@ -2,8 +2,8 @@
 
 Python 3.9 standard library only. Never overwrites a file, never deletes anything.
 
-  python3 -I scripts/setup.py --home ~/paper-skills            # create missing files, print status
-  python3 -I scripts/setup.py --home ~/paper-skills --forget   # print the delete command only
+  python3 -I scripts/setup.py --home ~/build-playbooks            # create missing files, print status
+  python3 -I scripts/setup.py --home ~/build-playbooks --forget   # print the delete command only
 """
 import argparse
 import shlex

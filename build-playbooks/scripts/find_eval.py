@@ -3,7 +3,7 @@
 Each case file is JSON lines: {"task": "...", "expected": "<skill id>" or null, "note": "..."}.
 A case passes when the top hit is the expected id, or when expected is null and nothing is found.
 
-  python3 -I scripts/find_eval.py ~/paper-skills/cases/dev.jsonl ~/paper-skills/cases/heldout.jsonl
+  python3 -I scripts/find_eval.py ~/build-playbooks/cases/dev.jsonl ~/build-playbooks/cases/heldout.jsonl
   python3 -I scripts/find_eval.py --strict FILE...     # exit 1 if any case fails (used by tests)
 """
 import argparse

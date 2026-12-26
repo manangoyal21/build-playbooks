@@ -5,7 +5,7 @@ Python 3.9 standard library only. It answers only when called; it never pushes.
 
 Run: python3 -I <plugin>/server/paper_skills_mcp.py
 Data folder (usage log, traces, user-added skills): PAPER_SKILLS_HOME, then the plugin option
-CLAUDE_PLUGIN_OPTION_PAPER_SKILLS_HOME, then ~/paper-skills. Skills ship in <plugin>/registry/.
+CLAUDE_PLUGIN_OPTION_PAPER_SKILLS_HOME, then ~/build-playbooks. Skills ship in <plugin>/registry/.
 """
 import datetime as dt
 import fcntl
@@ -22,7 +22,7 @@ import skill_registry as reg  # noqa: E402
 import telemetry as tel  # noqa: E402
 
 SERVER_NAME = "build-playbooks"
-SERVER_VERSION = "0.3.1"
+SERVER_VERSION = "0.3.2"
 SUPPORTED_PROTOCOLS = ("2025-11-25", "2025-06-18")
 DEFAULT_PROTOCOL = "2025-06-18"
 

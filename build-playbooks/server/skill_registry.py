@@ -13,7 +13,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "registry")
-DEFAULT_HOME = "~/paper-skills"
+DEFAULT_HOME = "~/build-playbooks"
 
 SKILL_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$")
 ARXIV_RE = re.compile(r"^\d{4}\.\d{4,5}$")
@@ -22,7 +22,7 @@ MAX_FILE = 2_000_000  # bytes; skill files are small, refuse anything odd
 
 def home_dir():
     """The user's data folder: PAPER_SKILLS_EVAL_HOME (eval runs only, so they never touch the real
-    log), then PAPER_SKILLS_HOME, then the plugin option, then ~/paper-skills.
+    log), then PAPER_SKILLS_HOME, then the plugin option, then ~/build-playbooks.
     Returns None if it would sit inside the plugin folder (that folder is replaced on update)."""
     raw = ""
     for var in ("PAPER_SKILLS_EVAL_HOME", "PAPER_SKILLS_HOME",

@@ -20,7 +20,7 @@ import telemetry as tel  # noqa: E402
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Inspect or export paper-skills local telemetry.")
-    ap.add_argument("--home", default=None, help="Data folder (defaults to PAPER_SKILLS_HOME or ~/paper-skills)")
+    ap.add_argument("--home", default=None, help="Data folder (defaults to PAPER_SKILLS_HOME or ~/build-playbooks)")
     ap.add_argument("--days", type=int, default=30, help="Lookback window in days (default: 30)")
     ap.add_argument("--format", choices=("md", "json", "otlp", "prom"), default="md", help="Output format")
     a = ap.parse_args(argv)

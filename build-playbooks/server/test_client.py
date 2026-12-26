@@ -2,7 +2,7 @@
 calls every tool with good and bad inputs, and prints PASS or FAIL per check.
 
 Run: python3 -I <plugin>/server/test_client.py
-Uses a temporary data folder and usage log, so the real ~/paper-skills is never touched.
+Uses a temporary data folder and usage log, so the real ~/build-playbooks is never touched.
 """
 import json
 import os
@@ -23,7 +23,7 @@ def check(name, ok, detail=""):
 class Client:
     def __init__(self, usage_file, name="test-client", version="1.0", extra_env=None):
         # The data folder sits next to the usage log in the temp folder: traces and user-added
-        # skills are read and written there, never in the real ~/paper-skills.
+        # skills are read and written there, never in the real ~/build-playbooks.
         env = dict(os.environ, PAPER_SKILLS_USAGE_FILE=usage_file,
                    PAPER_SKILLS_HOME=os.path.join(os.path.dirname(usage_file), "home"))
         env.pop("CLAUDE_PLUGIN_OPTION_PAPER_SKILLS_HOME", None)
