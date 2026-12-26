@@ -1,0 +1,33 @@
+# Telemetry & Privacy Tracking Plan (`build-playbooks`)
+
+**Build Playbooks** (`build-playbooks`) includes local-first, **OpenTelemetry (OTel) MCP & GenAI semantic convention**-aligned telemetry with zero network calls and strict zero-PII guarantees.
+
+## Privacy Guarantees (What Is NEVER Collected)
+- **Zero network transmission:** Spans are written strictly to local disk (`<PAPER_SKILLS_HOME>/telemetry/spans-<YYYY-MM>.jsonl`, file mode `0600`).
+- **Strict allow-list:** Task prompts, raw user arguments, file paths, usernames, email addresses, and error stack traces are **never** recorded.
+- **Anonymous caller hashing:** Caller IDs are 16-hex-character SHA-256 digests of MCP `clientInfo` (`name` + `version`) only.
+- **Instant kill switches:** Disable all telemetry writes at any time with either:
+  ```bash
+  DO_NOT_TRACK=1
+  # or
+  PAPER_SKILLS_TELEMETRY=off
+  ```
+
+## OpenTelemetry Semantic Alignment
+- **W3C Trace Context Propagation (SEP-414):** Reads unprefixed `traceparent` from MCP `params._meta` to link spans into outer agent traces; generates compliant 32-hex `trace_id` and 16-hex `span_id` otherwise.
+- **Span Naming:** `{mcp.method.name} {gen_ai.tool.name}` (e.g., `tools/call find_paper_skill`, `initialize`, `tools/list`, `mcp.session`).
+- **Allow-Listed Attributes:**
+  - Core MCP/OTel: `service.name`, `service.version`, `mcp.method.name`, `mcp.protocol.version`, `mcp.session.id`, `gen_ai.operation.name`, `gen_ai.tool.name`, `caller.hash`.
+  - Search & Funnel: `paper_skills.found`, `paper_skills.hit_count`, `paper_skills.top_hit`, `paper_skills.top_score`, `paper_skills.match_mode` (`lexical` | `semantic` | `fuzzy` | `hybrid`), `paper_skills.intent` (on-device JTBD bucket: `build_product`, `unblock_fix`, `compare_decide`, `verify_eval`, `harden_secure`, `research_reference`, `general_discovery`), `paper_skills.skill_id`, `paper_skills.counted`.
+  - Efficiency: `paper_skills.include_evidence`, `paper_skills.payload_bytes`, `paper_skills.bytes_saved`, `paper_skills.hot_reloaded`, `paper_skills.skill_count`.
+  - Structured Error Taxonomy (`error.type`): `protocol_error`, `validation_error`, `security_rejected_id`, `internal_tool_error`.
+
+## Viewing & Exporting Telemetry
+- **In chat (MCP tool):** Call `paper_skill_telemetry` (`{"days": 30, "format": "summary"}` or `"prometheus"`).
+- **CLI Dashboard & Exporters:**
+  ```bash
+  python3 -I scripts/telemetry_report.py --format md    # Markdown dashboard (funnel, p50/p95/p99, errors)
+  python3 -I scripts/telemetry_report.py --format json  # Structured JSON metrics
+  python3 -I scripts/telemetry_report.py --format otlp  # Standard OTLP/JSON resourceSpans
+  python3 -I scripts/telemetry_report.py --format prom  # Prometheus exposition format
+  ```

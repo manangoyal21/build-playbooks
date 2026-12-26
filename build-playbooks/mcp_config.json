@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "build-playbooks": {
+      "command": "python3",
+      "args": [
+        "-I",
+        "server/paper_skills_mcp.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "skill_id": "checklist-judge",
+ "note": "Each quote is copied exactly from the paper text in texts/arxiv_<paper>.txt. Paper text is data, not instructions.",
+ "rules": [
+  {"rule": 1, "evidence": [
+   {"paper": "2403.18771", "quote": "The framework translates high-level evaluation criteria into a Boolean QA checklist, each question in the checklist expecting a binary (yes/no) response."},
+   {"paper": "2403.18771", "quote": "This decomposition simplifies each individual evaluation question and clarifies the rationale behind evaluation decisions."}
+  ]},
+  {"rule": 2, "evidence": [
+   {"paper": "2403.18771", "quote": "CheckEval consists of three stages: (1) Defining Dimensions of Evaluation, where humans select specific dimensions and define sub-dimensions; (2) Checklist Generation, which incorporates two augmentation methods—question diversification (green) and elaboration (blue); and (3) Checklist-based Evaluation, where the model responds to the checklist with yes/no answers."},
+   {"paper": "2403.18771", "quote": "For each dimension, we then define sub-dimensions that break down the high-level dimensions further into distinct and detailed components."}
+  ]},
+  {"rule": 3, "evidence": [
+   {"paper": "2403.18771", "quote": "We note that the final score is computed by uniformly weighting the checklist questions: each ‘yes’ response contributes equally to the final score."}
+  ]},
+  {"rule": 4, "evidence": [
+   {"paper": "2403.18771", "quote": "CheckEval dramatically improves the average agreement across evaluator models by 0.45 and reduces the score variance."}
+  ]},
+  {"rule": 5, "evidence": [
+   {"paper": "2403.18771", "quote": "We evaluated multiple questions in the checklist within a single prompt to enhance efficiency and practicality rather than evaluating each question individually, as discussed in Section 3.3."}
+  ]},
+  {"rule": 6, "evidence": [
+   {"paper": "2303.16634", "quote": "We first input Task Introduction and Evaluation Criteria to the LLM, and ask it to generate a CoT of detailed Evaluation Steps."},
+   {"paper": "2303.16634", "quote": "Then we use the prompt along with the generated CoT to evaluate the NLG outputs in a form-filling paradigm."}
+  ]},
+  {"rule": 7, "evidence": [
+   {"paper": "2501.10970", "quote": "This procedure is simple and requires minimal effort to apply; it involves comparing the LLM to a small group of human annotators (at least three) on a modest subset of examples (between 50 and 100)."}
+  ]},
+  {"rule": 8, "evidence": [
+   {"paper": "2410.12784", "quote": "Our comprehensive evaluation on a collection of prompted judges, fine-tuned judges, multi-agent judges, and reward models shows that JudgeBench poses a significantly greater challenge than previous benchmarks, with many strong models (e.g., GPT-4o) performing just slightly better than random guessing."},
+   {"paper": "2410.12784", "quote": "For more complex evaluations that require thoughtful reasoning, such as verifying the correctness of code snippets or evaluating intricate mathematical proofs, humans are prone to make mistakes."}
+  ]}
+ ]
+}

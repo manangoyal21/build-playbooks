@@ -1,0 +1,12 @@
+{"task": "force valid JSON output without hurting LLM reasoning", "expected": "structured-decoding-schemas", "note": "structured decoding direct"}
+{"task": "fix malformed JSON parse errors using constrained decoding or XGrammar", "expected": "structured-decoding-schemas", "note": "engine and parse errors"}
+{"task": "my strict JSON schema is making math reasoning worse", "expected": "structured-decoding-schemas", "note": "format restriction degradation"}
+{"task": "offload arithmetic and calculations to a Python interpreter instead of LLM guessing", "expected": "program-aided-verification", "note": "PAL direct"}
+{"task": "add tool-verified self-correction loop so the model runs tests before replying", "expected": "program-aided-verification", "note": "CRITIC and AlphaCodium flow"}
+{"task": "improve code generation with iterative test-driven execution feedback", "expected": "program-aided-verification", "note": "AlphaCodium paraphrase"}
+{"task": "stop my LLM from hallucinating facts and verify every claim against source passages", "expected": "hallucination-and-citation-grounding", "note": "hallucination and citation grounding"}
+{"task": "break long generated text into atomic facts and check citation precision", "expected": "hallucination-and-citation-grounding", "note": "FActScore and ALCE"}
+{"task": "fact-check a draft using independent verification questions before final output", "expected": "hallucination-and-citation-grounding", "note": "CoVe paraphrase"}
+{"task": "evaluate my multi-step tool-calling agent by final database state and pass^k consistency", "expected": "agent-trajectory-evals", "note": "tau-bench direct"}
+{"task": "measure how reliably an agent completes multi-turn tasks across repeated trials", "expected": "agent-trajectory-evals", "note": "trajectory reliability paraphrase"}
+{"task": "grade a coding agent with unit tests checking fail-to-pass and regressions", "expected": "agent-trajectory-evals", "note": "SWE-bench style eval"}

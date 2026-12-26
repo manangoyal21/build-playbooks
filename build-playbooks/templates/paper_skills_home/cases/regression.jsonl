@@ -1,0 +1,3 @@
+{"task": "write a SQL query for monthly revenue", "expected": null, "note": "must stay none: no guess"}
+{"task": "plan a team offsite", "expected": null, "note": "must stay none"}
+{"task": "write a judge prompt that grades answers", "expected": "llm-judge-evals", "note": "keep the full workflow on top"}

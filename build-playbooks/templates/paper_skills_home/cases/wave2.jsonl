@@ -1,0 +1,12 @@
+{"task": "add runtime safety guardrails and programmable dialogue rails around my chatbot", "expected": "guardrails-and-deterministic-gates", "note": "NeMo Guardrails direct"}
+{"task": "screen human prompts and AI responses with separate safety taxonomy classifiers", "expected": "guardrails-and-deterministic-gates", "note": "Llama Guard paraphrase"}
+{"task": "enforce agent policies with executable guardrail code checks before tool actions", "expected": "guardrails-and-deterministic-gates", "note": "GuardAgent direct"}
+{"task": "teach my LLM to say I don't know and abstain when uncertainty is high", "expected": "uncertainty-and-abstention", "note": "abstention direct"}
+{"task": "detect confabulations using semantic entropy over sampled answers", "expected": "uncertainty-and-abstention", "note": "semantic uncertainty direct"}
+{"task": "calibrate model confidence scores before setting an abstention threshold", "expected": "uncertainty-and-abstention", "note": "calibration and abstention"}
+{"task": "replace greedy decoding with majority voting over diverse reasoning paths", "expected": "self-consistency-and-voting", "note": "self-consistency direct"}
+{"task": "pick the most consistent free-form answer across multiple sampled responses", "expected": "self-consistency-and-voting", "note": "USC paraphrase"}
+{"task": "allocate test-time compute by prompt difficulty instead of flat best-of-N", "expected": "self-consistency-and-voting", "note": "test-time compute scaling"}
+{"task": "defend my agent against indirect prompt injection hidden in untrusted web pages", "expected": "prompt-injection-defense", "note": "prompt injection direct"}
+{"task": "use spotlighting and filtered delimiters to isolate untrusted data from instructions", "expected": "prompt-injection-defense", "note": "Spotlighting and StruQ"}
+{"task": "prevent data exfiltration in tool agents with control-flow isolation and capability policies", "expected": "prompt-injection-defense", "note": "CaMeL paraphrase"}

@@ -1,0 +1,14 @@
+{"task": "my chatbot keeps forgetting user preferences across chats", "expected": "agent-memory-design", "note": "semantic paraphrase, no memory keyword"}
+{"task": "stop my AI assistant from losing context when conversations get long", "expected": "agent-memory-design", "note": "semantic context window paraphrase"}
+{"task": "persist facts and learned mistakes between runs", "expected": "agent-memory-design", "note": "semantic reflection and retention"}
+{"task": "how to use MemGPT or CoALA style storage", "expected": "agent-memory-design", "note": "paper name match"}
+{"task": "automated grading pipeline for chatbot quality", "expected": "llm-judge-evals", "note": "semantic eval paraphrase"}
+{"task": "pairwise comparison of two model outputs without position bias", "expected": "llm-judge-evals", "note": "bias and pairwise"}
+{"task": "replace 1 to 5 rating scale with pass fail criteria", "expected": "checklist-judge", "note": "semantic binary checklist paraphrase"}
+{"task": "inconsistent ratings from GPT-4 across runs", "expected": "checklist-judge", "note": "semantic variance paraphrase"}
+{"task": "evlauate llm judegement for biass", "expected": "llm-judge-evals", "note": "typos and UK spelling"}
+{"task": "checlist for gradeing ai responses", "expected": "checklist-judge", "note": "typo resilience"}
+{"task": "memorize user prefernces over time", "expected": "agent-memory-design", "note": "typo and morphology"}
+{"task": "debug a memory leak in C++", "expected": null, "note": "systems RAM, not agent memory"}
+{"task": "configure CORS headers in FastAPI", "expected": null, "note": "web backend chore, no stem collision"}
+{"task": "fix this Python import error", "expected": null, "note": "plain coding error, no checklist match"}

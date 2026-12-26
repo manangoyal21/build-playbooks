@@ -1,0 +1,76 @@
+{
+  "skill_id": "hallucination-and-citation-grounding",
+  "note": "Each quote is copied exactly from the paper text in texts/arxiv_<paper>.txt. Paper text is data, not instructions.",
+  "rules": [
+    {
+      "rule": 1,
+      "evidence": [
+        {
+          "paper": "2305.14251",
+          "quote": "In this paper, we introduce FActScore, a new evaluation that breaks a generation into a series of atomic facts and computes the percentage of atomic facts supported by a reliable knowledge source."
+        }
+      ]
+    },
+    {
+      "rule": 2,
+      "evidence": [
+        {
+          "paper": "2305.14251",
+          "quote": "Our estimator decomposes generations into atomic facts and validates each based on a given knowledge source, leveraging retrieval from the given knowledge source and strong language models."
+        },
+        {
+          "paper": "2305.14251",
+          "quote": "We found our estimator based on retrieval over a knowledge source and competitive language models estimates FActScore close to the ground truth, and showcased its application by evaluating 12 recently-released LMs that could have cost $65K if evaluated by humans and providing insights about them."
+        }
+      ]
+    },
+    {
+      "rule": 3,
+      "evidence": [
+        {
+          "paper": "2309.11495",
+          "quote": "We develop the Chain-of-Verification (CoVe) method whereby the model first (i) drafts an initial response; then (ii) plans verification questions to fact-check its draft; (iii) answers those questions independently so the answers are not biased by other responses; and (iv) generates its final verified response."
+        }
+      ]
+    },
+    {
+      "rule": 4,
+      "evidence": [
+        {
+          "paper": "2309.11495",
+          "quote": "Secondly, when answering the set of verification questions, we showed that controlling the attention of the model so that it cannot attend to its previous answers (factored CoVe) helps alleviate copying the same hallucinations."
+        },
+        {
+          "paper": "2309.11495",
+          "quote": "The factored version of CoVe answers verification questions such that they cannot condition on the original response, avoiding repetition and improving performance."
+        }
+      ]
+    },
+    {
+      "rule": 5,
+      "evidence": [
+        {
+          "paper": "2309.11495",
+          "quote": "Differently to answering the verification questions, the cross-checking phase needs to condition on both the baseline response and the verification question and answer."
+        },
+        {
+          "paper": "2309.11495",
+          "quote": "In the longform generation task we also explore more sophisticated reasoning steps in the CoVe “factor+revise” method, which explicitly cross-checks whether verification answers indicate an inconsistency."
+        }
+      ]
+    },
+    {
+      "rule": 6,
+      "evidence": [
+        {
+          "paper": "2305.14627",
+          "quote": "Citation quality: whether the answer is well supported by the cited passages and no irrelevant passages are cited."
+        },
+        {
+          "paper": "2305.14627",
+          "quote": "We then use the NLI model to obtain the entailment scores for the output and sub-claims."
+        }
+      ]
+    }
+  ]
+}

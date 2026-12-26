@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "build-playbooks": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["-I", "${CLAUDE_PLUGIN_ROOT}/server/paper_skills_mcp.py"],
+      "env": {
+        "PAPER_SKILLS_HOME": "${user_config.playbooks_home}",
+        "PAPER_SKILLS_TELEMETRY": "${user_config.playbooks_telemetry}"
+      }
+    }
+  }
+}

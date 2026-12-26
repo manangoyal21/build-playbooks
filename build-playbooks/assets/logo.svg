@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Paper Skills Logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <!-- ~10% transparent outer margin baked in (26px) for clean card/icon framing on light and dark themes -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#bg)"/>
+  <!-- Paper sheet -->
+  <path d="M74 62h72l36 36v96a12 12 0 0 1-12 12H74a12 12 0 0 1-12-12V74a12 12 0 0 1 12-12z" fill="#F8FAFC"/>
+  <path d="M146 62v36h36z" fill="#CBD5E1"/>
+  <!-- Quoted rule lines -->
+  <rect x="82" y="106" width="66" height="10" rx="5" fill="#1E293B"/>
+  <rect x="82" y="128" width="80" height="10" rx="5" fill="#475569"/>
+  <rect x="82" y="150" width="52" height="10" rx="5" fill="#64748B"/>
+  <!-- Verified badge -->
+  <circle cx="176" cy="176" r="34" fill="url(#accent)" stroke="#0F172A" stroke-width="6"/>
+  <path d="M161 176l10 10 21-22" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

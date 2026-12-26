@@ -1,0 +1,5 @@
+{"task": "set up evals for my support bot", "expected": "llm-judge-evals", "note": "plain eval ask"}
+{"task": "compare two prompts with an LLM judge", "expected": "llm-judge-evals", "note": "pairwise compare"}
+{"task": "turn my fuzzy rubric into yes/no questions", "expected": "checklist-judge", "note": "checklist wording"}
+{"task": "design long-term memory for a chat assistant", "expected": "agent-memory-design", "note": "memory design"}
+{"task": "rename this variable", "expected": null, "note": "coding chore, no method needed"}

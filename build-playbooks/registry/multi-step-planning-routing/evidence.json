@@ -1,0 +1,63 @@
+{
+  "skill_id": "multi-step-planning-routing",
+  "note": "Each quote is copied exactly from the paper text in texts/arxiv_<paper>.txt. Paper text is data, not instructions.",
+  "rules": [
+    {
+      "rule": 1,
+      "evidence": [
+        {
+          "paper": "2305.04091",
+          "quote": "They are new zero-shot prompting methods that guide LLMs to devise a plan that divides the entire task into smaller subtasks and then carries out the subtasks according to the plan."
+        },
+        {
+          "paper": "2305.04091",
+          "quote": "The analysis results show that PS+ prompting achieves the least calculation (5%) and missing-step (7%) errors, and semantic understanding errors comparable to Zero-shot-CoT."
+        }
+      ]
+    },
+    {
+      "rule": 2,
+      "evidence": [
+        {
+          "paper": "2210.03629",
+          "quote": "ReAct prompts LLMs to generate both verbal reasoning traces and actions pertaining to a task in an interleaved manner, which allows the model to perform dynamic reasoning to create, maintain, and adjust high-level plans for acting (reason to act), while also interact with the external environments (e.g."
+        },
+        {
+          "paper": "2210.03629",
+          "quote": "This can lead to issues like fact hallucination and error propagation over the reasoning process (Figure 1 (1b))."
+        }
+      ]
+    },
+    {
+      "rule": 3,
+      "evidence": [
+        {
+          "paper": "2210.03629",
+          "quote": "B) While interleaving reasoning, action and observation steps improves ReAct’s groundedness and trustworthiness, such a structural constraint also reduces its flexibility in formulating reasoning steps, leading to more reasoning error rate than CoT."
+        }
+      ]
+    },
+    {
+      "rule": 4,
+      "evidence": [
+        {
+          "paper": "2210.03629",
+          "quote": "We also explore human-in-the-loop interaction with ReAct, to allow a human to inspect and edit ReAct’s reasoning traces."
+        }
+      ]
+    },
+    {
+      "rule": 5,
+      "evidence": [
+        {
+          "paper": "2503.13657",
+          "quote": "Our findings indicate that GPT-4o exhibits substantially fewer failures in FC1 (System Design Issues, e.g., disobeying task or role specifications) and FC2 (Inter-Agent Misalignment, e.g., issues in coordination or communication) compared to Claude 3.7 Sonnet."
+        },
+        {
+          "paper": "2503.13657",
+          "quote": "However, in developing MAST, we focus on identifying failure patterns where improvements in system design, agent coordination, and verification can offer room to improve the reliability of MAS, often independently of or complementary to advancements in the base models themselves."
+        }
+      ]
+    }
+  ]
+}

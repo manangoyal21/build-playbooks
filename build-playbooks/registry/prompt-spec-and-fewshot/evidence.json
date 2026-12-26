@@ -1,0 +1,63 @@
+{
+  "skill_id": "prompt-spec-and-fewshot",
+  "note": "Each quote is copied exactly from the paper text in texts/arxiv_<paper>.txt. Paper text is data, not instructions.",
+  "rules": [
+    {
+      "rule": 1,
+      "evidence": [
+        {
+          "paper": "2101.06804",
+          "quote": "KATE: Knn-Augmented in-conText Example selection, a strategy to select good in-context examples for in-context learning."
+        },
+        {
+          "paper": "2101.06804",
+          "quote": "We also try reducing the number of in-context examples to be as small as five for both the random and KATE methods, where KATE outperforms the baseline as well."
+        }
+      ]
+    },
+    {
+      "rule": 2,
+      "evidence": [
+        {
+          "paper": "2104.08786",
+          "quote": "We have shown that few-shot prompts suffer from order sensitivity, in that for the same prompt the order in which samples are provided can make the difference between state-of-the-art and random performance."
+        }
+      ]
+    },
+    {
+      "rule": 3,
+      "evidence": [
+        {
+          "paper": "2104.08786",
+          "quote": "These findings suggest that Entropy-based probing is not sensitive to specific templates, as it consistently provides improvements for all cases."
+        },
+        {
+          "paper": "2104.08786",
+          "quote": "Once we have constructed a probing set for a given set of samples, we can now use that probing set to identify the best possible prompt ordering for that particular sample set."
+        }
+      ]
+    },
+    {
+      "rule": 4,
+      "evidence": [
+        {
+          "paper": "2310.11324",
+          "quote": "We find that several widely used open-source LLMs are extremely sensitive to subtle changes in prompt formatting in few-shot settings, with performance differences of up to 76 accuracy points when evaluated using LLaMA-2-13B."
+        },
+        {
+          "paper": "2310.11324",
+          "quote": "We find that choices in formatting few-shot examples during in-context learning introduce spurious biases that may lead to significantly different conclusions in model performance."
+        }
+      ]
+    },
+    {
+      "rule": 5,
+      "evidence": [
+        {
+          "paper": "2310.11324",
+          "quote": "The sensitivity to formatting choices that we discover across widely-used, open-source models suggests that future research would benefit from reporting a performance spread over a sufficient sample of plausible formats, instead of simply reporting the formatting used and its performance, as is currently standard."
+        }
+      ]
+    }
+  ]
+}

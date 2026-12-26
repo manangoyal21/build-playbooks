@@ -1,0 +1,12 @@
+{"task": "fix lost in the middle degradation when placing retrieved documents in long context", "expected": "rag-chunking-retrieval", "note": "Lost in the Middle direct"}
+{"task": "build a RAG pipeline with hybrid BM25 plus dense search and reranking", "expected": "rag-chunking-retrieval", "note": "RAG best practices"}
+{"task": "how should I chunk and repack retrieved passages for low latency lookup", "expected": "rag-chunking-retrieval", "note": "chunking and repacking"}
+{"task": "stop my LLM from hallucinating API calls across a large tool catalog", "expected": "tool-use-and-routing", "note": "Gorilla and ToolBench"}
+{"task": "add a dynamic tool retriever to pick relevant functions from hundreds of APIs", "expected": "tool-use-and-routing", "note": "tool retrieval direct"}
+{"task": "handle stateful tool dependencies and missing user arguments in function calling", "expected": "tool-use-and-routing", "note": "ToolSandbox paraphrase"}
+{"task": "choose between ReAct loops and Plan-and-Solve for multi-step agent orchestration", "expected": "multi-step-planning-routing", "note": "ReAct and Plan-and-Solve"}
+{"task": "diagnose why my multi-agent system fails from role misalignment and bad handoffs", "expected": "multi-step-planning-routing", "note": "MAST multi-agent failures"}
+{"task": "reduce missing-step errors by devising a subtask plan before executing actions", "expected": "multi-step-planning-routing", "note": "Plan-and-Solve paraphrase"}
+{"task": "select semantically similar few-shot examples instead of random in-context samples", "expected": "prompt-spec-and-fewshot", "note": "KATE direct"}
+{"task": "my few-shot prompt accuracy swings wildly when I reorder examples or tweak formatting", "expected": "prompt-spec-and-fewshot", "note": "order and formatting sensitivity"}
+{"task": "measure performance spread across meaning-preserving prompt templates", "expected": "prompt-spec-and-fewshot", "note": "prompt format sensitivity"}

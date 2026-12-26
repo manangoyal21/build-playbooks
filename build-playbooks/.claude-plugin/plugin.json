@@ -1,0 +1,27 @@
+{
+  "name": "build-playbooks",
+  "version": "0.3.0",
+  "description": "Build Playbooks: proven research-backed engineering playbooks for anyone building AI products, stuck on architecture or reliability bugs, comparing trade-offs, or referencing papers (15 verified skills, 159 verbatim arXiv quotes, hybrid semantic MCP server, privacy-preserving OpenTelemetry intent telemetry).",
+  "author": { "name": "Manan" },
+  "license": "MIT",
+  "repository": "https://github.com/manangoyal21/build-playbooks",
+  "keywords": [
+    "mcp", "model-context-protocol", "ai-engineering", "playbooks", "best-practices",
+    "design-patterns", "research", "papers", "evals", "rag", "guardrails", "agents",
+    "hallucination", "structured-outputs", "opentelemetry", "telemetry"
+  ],
+  "userConfig": {
+    "playbooks_home": {
+      "type": "directory",
+      "title": "build-playbooks data folder",
+      "description": "Where build-playbooks keeps usage logs, traces, OTel telemetry spans, journal, memory, test cases, and skills you add. Kept when the plugin is updated or uninstalled. Delete it yourself to remove everything.",
+      "default": "~/build-playbooks"
+    },
+    "playbooks_telemetry": {
+      "type": "string",
+      "title": "local telemetry mode (local or off)",
+      "description": "Controls local-only OpenTelemetry-aligned spans and builder intent funnel metrics (never leaves your machine; no task text or PII). Set to 'off' or set DO_NOT_TRACK=1 to disable.",
+      "default": "local"
+    }
+  }
+}

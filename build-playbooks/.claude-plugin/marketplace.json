@@ -1,0 +1,13 @@
+{
+  "name": "build-playbooks-marketplace",
+  "description": "Marketplace for Build Playbooks: research-backed AI engineering methods with hybrid semantic search and local OpenTelemetry intent telemetry.",
+  "owner": { "name": "Manan" },
+  "plugins": [
+    {
+      "name": "build-playbooks",
+      "source": "./",
+      "description": "Build Playbooks: 15 verified research-backed engineering methods (159 verbatim arXiv quotes) for building reliable AI products, unblocking issues, comparing trade-offs, and citing real papers via a local hybrid semantic MCP server with OpenTelemetry intent telemetry.",
+      "category": "productivity"
+    }
+  ]
+}

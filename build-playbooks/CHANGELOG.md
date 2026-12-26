@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.3.0 - 2026-12-26
+- Removed the full text of 16 papers whose licence does not allow redistribution. `check_registry.py` reports their 44 quotes as skipped (`registry/withheld_texts.json`); any other missing text still fails. Added paper credits in `registry/PAPER-SOURCES.md`.
+- Moved the plugin to `manangoyal21/build-playbooks`.
+- Renamed the plugin everywhere from `paper-skills` to `build-playbooks` (`Build Playbooks - Research-Backed AI Methods`) for clear discoverability in the Claude Code Plugin Marketplace and Antigravity.
+- Updated Claude Marketplace manifests (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`), Antigravity manifest (`plugin.json`), MCP configs (`.mcp.json`, `mcp_config.json`), server identity (`SERVER_NAME = "build-playbooks"`), primary skill (`skills/build-playbooks/SKILL.md`), installer, and test suites.
+- Updated `userConfig` keys to `playbooks_home` (default `~/build-playbooks`) and `playbooks_telemetry` (default `local`), preserving backward compatibility with `PAPER_SKILLS_HOME` and legacy `CLAUDE_PLUGIN_OPTION_PAPER_SKILLS_*` environment variables.
+- Passed `claude plugin validate --strict --profile directory .` with 0 issues, 56/56 layout checks, 15/15 skills (159 verbatim quotes, 0 failures), 93/93 MCP tests, and 62/62 offline search evals.
+
+## 0.2.1 - 2026-12-26
+- Added OpenTelemetry MCP & GenAI (SEP-414) local-first, zero-PII telemetry (`server/telemetry.py`, `paper_skill_telemetry` MCP tool, `scripts/telemetry_report.py`, `TELEMETRY.md`) with 7 on-device builder JTBD intent buckets (`build_product`, `unblock_fix`, `compare_decide`, `verify_eval`, `harden_secure`, `research_reference`, `general_discovery`) and `DO_NOT_TRACK=1` / `PAPER_SKILLS_TELEMETRY=off` kill switches.
+- Added MIT `LICENSE`, marketplace metadata, and Claude Plugin Directory compliance.
+
+## 0.2.0 - 2026-12-26
+- Shipped 15 research-backed skills (159 verbatim quotes from full-text arXiv HTML) covering evals, structured decoding, verification, hallucination grounding, agent trajectories, guardrails, uncertainty/abstention, self-consistency, prompt injection defense, RAG, tool routing, multi-step planning, and prompt spec/few-shot design.
+- Added stdlib-only hybrid lexical + semantic + fuzzy search (`server/semantic_search.py`), live registry hot-reload, compact `include_evidence: false` mode, and single-block response serialization.
+
+## 0.1.0 - 2026-12-10
+- First plugin build from the standalone paper-skills server (v0). Same 3 tools, same 3 shipped skills, same counting rule.
+- Server reads skills from the plugin's `registry/` and from `<data folder>/registry/`, and writes the usage log to `<data folder>/usage/`. Data folder comes from the `paper_skills_home` option (default `~/paper-skills`), kept on update and uninstall.
+- New: trace rows per tool call in `<data folder>/traces/` for the weekly review. They hold tool, caller hash, skill ids, found and counted. Never task text.
+- New: `check_registry.py --registry DIR` and `--home HOME --promote ID`. A draft is copied into the served registry only with 0 failures. Shipped ids cannot be reused.
+- Skills: `paper-skills` (model can start it), `add-paper-skill`, `review`, `setup` (you run these).
+- `scripts/setup.py` seeds the data folder from `templates/paper_skills_home/` and never overwrites. `scripts/find_eval.py` scores find offline on test cases.
+- No hooks in this version.
+- evals/: 20 cases for `claude plugin eval` (should trigger, should not trigger, find quality, safety). Paid; not yet run.
+- tests/run_all.sh: validate, layout, registry, server, setup, add-skill gate, find check.

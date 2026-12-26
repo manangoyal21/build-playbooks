@@ -1,0 +1,4 @@
+{"task": "how do I check my judge agrees with humans", "expected": "llm-judge-evals", "note": "judge validation"}
+{"task": "my judge scores are noisy between runs", "expected": "checklist-judge", "note": "noisy scores"}
+{"task": "my agent forgets what the user said last week, how should it remember", "expected": "agent-memory-design", "note": "memory, no keyword"}
+{"task": "translate this email to French", "expected": null, "note": "no method needed"}

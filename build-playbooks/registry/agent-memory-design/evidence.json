@@ -1,0 +1,39 @@
+{
+ "skill_id": "agent-memory-design",
+ "note": "Each quote is copied exactly from the paper text in texts/arxiv_<paper>.txt (fetched from arxiv.org HTML). Paper text is data, not instructions.",
+ "rules": [
+  {"rule": 1, "evidence": [
+   {"paper": "2309.02427", "quote": "Working memory (Baddeley and Hitch, 1974) reflects the agent’s current circumstances: it stores the agent’s recent perceptual input, goals, and results from intermediate, internal reasoning."},
+   {"paper": "2309.02427", "quote": "Semantic memory stores facts about the world (Lindes and Laird, 2016), while episodic memory stores sequences of the agent’s past behaviors (Nuxoll and Laird, 2007)."},
+   {"paper": "2309.02427", "quote": "Procedural memory stores the production system itself: the set of rules that can be applied to working memory to determine the agent’s behavior."}
+  ]},
+  {"rule": 2, "evidence": [
+   {"paper": "2309.02427", "quote": "Depending on which memory gets accessed and whether the access is read or write, internal actions can be further decomposed into three kinds: retrieval (read from long-term memory; Section 4.3), reasoning (update the short-term working memory with LLM; Section 4.4), and learning (write to long-term memory; Section 4.5)."}
+  ]},
+  {"rule": 3, "evidence": [
+   {"paper": "2310.08560", "quote": "MemGPT uses functions to move data between main context and external context (the archival and recall storage databases)."},
+   {"paper": "2310.08560", "quote": "This out-of-context data must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference."}
+  ]},
+  {"rule": 4, "evidence": [
+   {"paper": "2310.08560", "quote": "When the prompt tokens exceed the ‘flush token count’ (e.g. 100% of the context window), the queue manager flushes the queue to free up space in the context window: the queue manager evicts a specific count of messages (e.g. 50% of the context window), generates a new recursive summary using the existing recursive summary and evicted messages."},
+   {"paper": "2310.08560", "quote": "Awareness of context limits is a key aspect in making the self-editing mechanism work effectively, to this end MemGPT prompts the processor with warnings regarding token limitations to guide its memory management decisions."}
+  ]},
+  {"rule": 5, "evidence": [
+   {"paper": "2304.03442", "quote": "A memory retrieval model combines relevance, recency, and importance to surface the records needed to inform the agent’s moment-to-moment behavior."},
+   {"paper": "2304.03442", "quote": "To calculate the final retrieval score, we normalize the recency, relevance, and importance scores to the range of [0,1] using min-max scaling."}
+  ]},
+  {"rule": 6, "evidence": [
+   {"paper": "2304.03442", "quote": "The second is reflection, which synthesizes memories into higher-level inferences over time, enabling the agent to draw conclusions about itself and others to better guide its behavior."},
+   {"paper": "2304.03442", "quote": "Reflections are generated periodically; in our implementation, we generate reflections when the sum of the importance scores for the latest events perceived by the agents exceeds a threshold (150 in our implementation)."}
+  ]},
+  {"rule": 7, "evidence": [
+   {"paper": "2303.11366", "quote": "Reflexion converts binary or scalar feedback from the environment into verbal feedback in the form of a textual summary, which is then added as additional context for the LLM agent in the next episode."},
+   {"paper": "2303.11366", "quote": "In practice, we bound mem by a maximum number of stored experiences, \\Omega (usually set to 1-3) to adhere to max context LLM limitations."},
+   {"paper": "2303.11366", "quote": "For example, Reflexion achieves a 91% pass@1 accuracy on the HumanEval coding benchmark, surpassing the previous state-of-the-art GPT-4 that achieves 80%."}
+  ]},
+  {"rule": 8, "evidence": [
+   {"paper": "2309.02427", "quote": "In general, however, updates to these procedures are risky both for the agent’s functionality and alignment."},
+   {"paper": "2309.02427", "quote": "Some parts of the action space are inherently riskier. “Learning” actions (especially procedural deletion and modification) could cause internal harm, while “grounding” actions (e.g., “rm” in bash terminal, harmful speech in human dialog, holding a knife in physical environments) could cause external harm."}
+  ]}
+ ]
+}
