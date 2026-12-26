@@ -162,7 +162,7 @@ def _sanitize_attrs(attrs):
 class TelemetryCollector:
     """Non-blocking, OTel-aligned local span collector for a single MCP server session."""
 
-    def __init__(self, home_dir, service_name="build-playbooks", service_version="0.3.0"):
+    def __init__(self, home_dir, service_name="build-playbooks", service_version="0.3.1"):
         self.telemetry_dir = os.path.join(home_dir, "telemetry") if home_dir else None
         self.service_name = service_name
         self.service_version = service_version
@@ -430,7 +430,7 @@ def _otlp_attr(k, v):
     return {"key": k, "value": {"stringValue": str(v)}}
 
 
-def to_otlp_json(spans, service_name="build-playbooks", service_version="0.3.0"):
+def to_otlp_json(spans, service_name="build-playbooks", service_version="0.3.1"):
     """Export spans as standard OpenTelemetry OTLP/JSON resourceSpans."""
     otlp_spans = []
     for sp in spans:

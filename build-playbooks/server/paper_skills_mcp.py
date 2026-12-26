@@ -22,7 +22,7 @@ import skill_registry as reg  # noqa: E402
 import telemetry as tel  # noqa: E402
 
 SERVER_NAME = "build-playbooks"
-SERVER_VERSION = "0.3.0"
+SERVER_VERSION = "0.3.1"
 SUPPORTED_PROTOCOLS = ("2025-11-25", "2025-06-18")
 DEFAULT_PROTOCOL = "2025-06-18"
 

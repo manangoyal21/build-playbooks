@@ -1,4 +1,4 @@
-"""Claude Marketplace + Antigravity plugin layout check for build-playbooks (v0.3.0).
+"""Claude Marketplace + Antigravity plugin layout check for build-playbooks (v0.3.1).
 Python 3.9 standard library only. Reads files, writes nothing. Exit 0 = all checks pass.
 
   python3 -I tests/check_layout.py

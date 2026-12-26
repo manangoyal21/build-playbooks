@@ -9,7 +9,7 @@ allowed-tools:
   - mcp__plugin_build-playbooks_build-playbooks__paper_skill_telemetry
 ---
 
-# Build Playbooks (build-playbooks 0.3.0)
+# Build Playbooks (build-playbooks 0.3.1)
 
 Goal: when a task needs a proven method, the person hears about a research-backed playbook before work starts, and nothing is pushed when it does not fit.
 

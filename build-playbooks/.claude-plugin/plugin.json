@@ -1,8 +1,9 @@
 {
   "name": "build-playbooks",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Build Playbooks: proven research-backed engineering playbooks for anyone building AI products, stuck on architecture or reliability bugs, comparing trade-offs, or referencing papers (15 verified skills, 159 verbatim arXiv quotes, hybrid semantic MCP server, privacy-preserving OpenTelemetry intent telemetry).",
   "author": { "name": "Manan" },
+  "homepage": "https://github.com/manangoyal21/build-playbooks",
   "license": "MIT",
   "repository": "https://github.com/manangoyal21/build-playbooks",
   "keywords": [

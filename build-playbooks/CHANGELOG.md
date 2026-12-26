@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 - 2026-12-26
+- `check_registry.py` no longer loads a helper script from `~/.claude/skills/papers/`. The plugin now runs only its own files. Quote matching is unchanged.
+- README: added example prompts, requirements, troubleshooting, support and a full list of what is stored on your machine. Corrected the default data folder.
+- Added `homepage` to the Claude manifest.
+
 ## 0.3.0 - 2026-12-26
 - Removed the full text of 16 papers whose licence does not allow redistribution. `check_registry.py` reports their 44 quotes as skipped (`registry/withheld_texts.json`); any other missing text still fails. Added paper credits in `registry/PAPER-SOURCES.md`.
 - Moved the plugin to `manangoyal21/build-playbooks`.

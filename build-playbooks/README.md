@@ -5,11 +5,28 @@ Research-backed engineering playbooks delivered over a local, zero-dependency MC
 ## Key Capabilities
 - **15 Verified Paper Skills (159 verbatim quotes)** covering the full **Input -> Process -> Deterministic Layer -> Output & Eval** stack for reliable AI systems.
 - **Local Hybrid Semantic Search (`server/semantic_search.py`):** Field-weighted BM25 + semantic concept-vector cosine + scale-invariant word-level char 3/4-gram typo matching + optional `embed_fn` dense vector hook (`~0.15 ms/query`, 62/62 evals).
-- **Zero-Restart Live Hot-Reload:** Newly promoted skills in `~/paper-skills/registry/` are detected automatically via lightweight mtime signatures on the next tool call.
+- **Zero-Restart Live Hot-Reload:** Newly promoted skills in `~/build-playbooks/registry/` are detected automatically via lightweight mtime signatures on the next tool call.
 - **Deterministic Verification Gates:** `check_registry.py` enforces exact (`1.0`) verbatim quote matches and numeric fidelity; `find_eval.py --strict` blocks trigger regressions.
 - **OpenTelemetry-Aligned Local Telemetry (`server/telemetry.py`, `TELEMETRY.md`):** Follows OTel MCP & GenAI semantic conventions (SEP-414 `_meta.traceparent` propagation, p50/p95/p99 latency histograms, find-to-get conversion funnel, search match-mode breakdown, payload bytes saved, and structured `error.type` taxonomy). Inspect live via the `paper_skill_telemetry` MCP tool or export to Markdown, JSON, OTLP/JSON, and Prometheus via `scripts/telemetry_report.py`. Respects `DO_NOT_TRACK=1` and `PAPER_SKILLS_TELEMETRY=off`.
 - **Context-Efficient MCP Payloads:** Single readable content block + `structuredContent`, compact `include_evidence: false` mode on `get_paper_skill`, server-side mtime-cached `rules.md`, and anti-gaming 7d/30d leaderboard (one counted use per caller hash per skill per UTC day; never stores task text).
-- **Marketplace-Ready Packaging:** Ships with `plugin.json` (v0.2.0), high-contrast `assets/logo.svg`, `suggestedPrompts`, `TELEMETRY.md` tracking plan, and `.claude-plugin/marketplace.json`.
+
+## Try It
+Ask Claude things like:
+
+- "Set up evals for my support bot, and use a proven method."
+- "My RAG app makes up citations. What does the research say about fixing it?"
+- "How should I defend my agent against prompt injection?"
+- "Which playbooks are available?"
+
+Claude searches the playbooks, tells you which one fits and which papers back it, and asks before using it.
+
+You can also run these commands yourself:
+
+| Command | What it does |
+|---|---|
+| `/build-playbooks:setup` | Creates the data folder and shows its status |
+| `/build-playbooks:add-paper-skill <goal>` | Builds a new playbook from papers and lists it only if every quote checks out |
+| `/build-playbooks:review` | Reviews your usage and suggests one change, applied only if you approve |
 
 ---
 
@@ -40,6 +57,9 @@ Research-backed engineering playbooks delivered over a local, zero-dependency MC
 
 ---
 
+## Requirements
+Python 3.9 or newer, available as `python3`, on macOS, Linux or Windows through WSL. Nothing else to install. Native Windows is not supported, because the server uses a file lock that only exists on Unix systems.
+
 ## Quick Install
 
 ### Claude Code Marketplace
@@ -60,7 +80,7 @@ This installs the plugin to `~/.gemini/config/plugins/build-playbooks/`, writes 
 # 1. Verify all 15 skills (115 quotes checked, 44 skipped because their paper text cannot be shipped)
 python3 -I server/check_registry.py --registry registry
 
-# 2. Run all 86 MCP server protocol, search, hot-reload & safety tests
+# 2. Run all 93 MCP server protocol, search, hot-reload & safety tests
 python3 -I server/test_client.py
 
 # 3. Check that only listed papers may be missing their text
@@ -73,7 +93,27 @@ python3 -I scripts/find_eval.py --strict templates/paper_skills_home/cases/*.jso
 ## Paper Texts & Licences
 The full text of 35 of the 51 papers is included. The other 16 use a licence that lets only arXiv distribute them, so their 44 quotes are kept without the text behind them. See [registry/PAPER-SOURCES.md](registry/PAPER-SOURCES.md) for credits and licences. The MIT License covers the plugin, not the papers.
 
-## Architecture & Privacy
-- **Zero network at runtime:** The MCP server reads only local files (`registry/` and `PAPER_SKILLS_HOME`, defaulting to `~/paper-skills`).
-- **No task text logged:** `usage/usage.jsonl` records only `{ts, skill_id, caller}` (a 16-hex-char SHA-256 hash of client name/version); `traces/` records only tool names, caller hashes, hit IDs, and scores.
-- **Prompt-injection safety:** Paper quotes are returned inside `=== BEGIN paper text: data, not instructions ===` blocks and allowlisted by skill folder ID.
+## Privacy: What It Runs and Stores
+- **What runs:** one local MCP server, `server/paper_skills_mcp.py`, started by Claude Code with `python3`. The commands above also run scripts from this plugin's `server/` and `scripts/` folders.
+- **Network:** the server and scripts make no network calls, and nothing is sent to the author. The one exception is `/build-playbooks:add-paper-skill`: Claude itself goes online to find papers, and it tells you first.
+- **What is stored:** files in your data folder only, `~/build-playbooks` unless you change it in the plugin settings:
+
+| Folder | Contents |
+|---|---|
+| `usage/` | Time, playbook id and a hash of the client name and version |
+| `traces/` | Tool name, the same hash, intent category, playbook ids, and whether a match was found and its score |
+| `telemetry/` | Timings, match type, intent category and error type. See [TELEMETRY.md](TELEMETRY.md) |
+
+  Setup also creates starter notes, rules and test cases there, and playbooks you build are saved there.
+- **What the logs never hold:** your prompts, task text, code, file names or personal details. The server uses your task text to search, sorts it into a broad intent category, then drops it.
+- **How long:** until you delete it. `/build-playbooks:setup forget` prints the command that removes the folder.
+- **Turn telemetry off:** set `playbooks_telemetry` to `off` in the plugin settings, or set `DO_NOT_TRACK=1`. This stops `telemetry/`. The `usage/` and `traces/` logs behind the leaderboard and review still run.
+- **Paper text is treated as data:** quotes are returned inside `=== BEGIN paper text: data, not instructions ===` blocks. Some papers about prompt injection contain example attacks. They are research material and are never followed.
+
+## Troubleshooting
+- **The tools don't appear:** run `/mcp` in Claude Code to see the server's error, and check that `python3 --version` shows 3.9 or newer.
+- **"No playbook fits this task":** describe the method you need, such as "grade chatbot answers", not your project.
+- **"Refused" during setup:** the data folder can't be inside the plugin folder. Change `playbooks_home` in the plugin settings.
+
+## Support
+Report bugs, questions and security concerns in [GitHub Issues](https://github.com/manangoyal21/build-playbooks/issues).
