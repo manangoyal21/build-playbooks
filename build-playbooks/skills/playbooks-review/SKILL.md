@@ -1,6 +1,6 @@
 ---
-name: review
-description: Weekly review of Build Playbooks (build-playbooks) - read the 7 and 30 day leaderboard, OpenTelemetry intent funnel telemetry, usage traces and journal, then propose one change (a rule for offering skills, a find test case, a new skill to build or a rule to retire). Nothing goes live until you type y. Run it yourself with /build-playbooks:review.
+name: playbooks-review
+description: Weekly review of Build Playbooks (build-playbooks) - read the 7 and 30 day leaderboard, OpenTelemetry intent funnel telemetry, usage traces and journal, then propose one change (a rule for offering skills, a find test case, a new skill to build or a rule to retire). Nothing goes live until you type y. Run it yourself with /build-playbooks:playbooks-review.
 disable-model-invocation: true
 allowed-tools:
   - Read
@@ -25,7 +25,8 @@ If a path below still shows an unfilled `${...}` placeholder (Grok Build does no
 2. Call `paper_skill_telemetry` with `days: 30, format: "summary"` to get latency quantiles (p50/p95/p99), builder intent funnel (`intent_funnel`), conversion CTR, match modes, payload savings, and structured error taxonomy.
 3. Read `DATA/traces/<YYYY-MM>.jsonl` for this month, and last month too if this month has under 20 rows. Skip missing files.
 4. Read `DATA/journal.md` and `DATA/rules.md`. Note any change approved in the last 7 days: its effect may not show yet.
-5. No traces and zero telemetry spans: say "No use logged yet in DATA/traces/ or DATA/telemetry/. Use the plugin for a week first." and stop.
+5. If `telemetry_enabled` is false, say "Logging is off, so there is nothing new to review. Turn it on with /build-playbooks:playbooks-setup logging on." and stop.
+6. No traces and zero telemetry spans: say "No use logged yet in DATA/traces/ or DATA/telemetry/. Use the plugin for a week first." and stop.
 
 ## Step 2. Show the week
 One table, one row per active skill: uses and unique callers over 7 and 30 days, rank 7d and 30d, last used, and from telemetry/traces: finds that showed it, reads, CTR, reads not counted. Then summarize from `paper_skill_telemetry`:
@@ -40,7 +41,7 @@ Pick the single change with the most evidence. Allowed kinds:
 |---|---|---|
 | New rule for how skills are offered | a pattern in traces/telemetry over at least 7 days | a row in `DATA/rules.md` |
 | New test case for find | a gap or wrong hit you can describe without task text | `DATA/cases/dev.jsonl` |
-| Build a new skill | at least 3 zero-hit finds in a week on one builder intent theme the user confirms | run `/build-playbooks:add-paper-skill <goal>` |
+| Build a new skill | at least 3 zero-hit finds in a week on one builder intent theme the user confirms | run `/build-playbooks:add-playbook <goal>` |
 | Retire a rule | the rule's cases pass without it | status `retired` in `DATA/rules.md` |
 
 Changes to a shipped skill's text go to the plugin owner as a note, not into the installed plugin folder.

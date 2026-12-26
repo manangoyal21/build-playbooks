@@ -89,6 +89,15 @@ def main():
         session(off, calls, **extra)
         check(f"{name} writes no logs", not logs(off), logs(off))
 
+    switch = os.path.join(tmp.name, "switch")
+    setup = [sys.executable, "-I", os.path.join(PLUGIN, "scripts", "setup.py"), "--home", switch, "--logging"]
+    subprocess.run(setup + ["off"], check=True, capture_output=True, timeout=60)
+    session(switch, calls, PAPER_SKILLS_TELEMETRY="local")
+    check("setup --logging off writes no logs, even when the app setting says local", not logs(switch), logs(switch))
+    subprocess.run(setup + ["on"], check=True, capture_output=True, timeout=60)
+    session(switch, calls)
+    check("setup --logging on starts the logs again", len(logs(switch)) == 3, logs(switch))
+
     keep = {"telemetry/spans-2020-01.jsonl": False, "telemetry/spans-2099-01.jsonl": True, "telemetry/notes.jsonl": True}
     old = os.path.join(tmp.name, "old")
     for p in keep:

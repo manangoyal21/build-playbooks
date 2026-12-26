@@ -1,6 +1,6 @@
 {
   "name": "build-playbooks",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Tested ways to fix and build AI apps, chatbots and agents: made-up facts and citations, lost memory, broken JSON, wrong tools, bad document search (RAG), prompt injection, weak prompts, evals and guardrails. 15 playbooks backed by exact quotes from arXiv papers, served by a local MCP server that makes no network calls.",
   "author": { "name": "Manan" },
   "homepage": "https://github.com/manangoyal21/build-playbooks",

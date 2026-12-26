@@ -1,9 +1,11 @@
 """Create the paper-skills data folder from templates/paper_skills_home/ and print its status.
 
-Python 3.9 standard library only. Never overwrites a file, never deletes anything.
+Python 3.9 standard library only. Never overwrites a file. The only file it removes is
+its own `logging-off` switch.
 
   python3 -I scripts/setup.py --home ~/build-playbooks            # create missing files, print status
   python3 -I scripts/setup.py --home ~/build-playbooks --forget   # print the delete command only
+  python3 -I scripts/setup.py --home ~/build-playbooks --logging off  # stop all local logs (or: on)
 """
 import argparse
 import shlex
@@ -15,6 +17,7 @@ PLUGIN = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(PLUGIN, "templates", "paper_skills_home")
 sys.path.insert(0, os.path.join(PLUGIN, "server"))
 import skill_registry as reg  # noqa: E402
+import telemetry as tel  # noqa: E402
 
 
 def resolve(home):
@@ -61,6 +64,21 @@ def count_lines(path):
         return 0
 
 
+def set_logging(home, mode):
+    path = os.path.join(home, tel.OFF_FILE)
+    if mode == "off":
+        os.makedirs(home, mode=0o700, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("Build Playbooks writes no logs while this file exists.\n")
+        os.chmod(path, 0o600)
+        print("Logging is off. Nothing new is written to usage/, traces/ or telemetry/. Files already there stay.")
+        print("Deleting the data folder also deletes this setting, so turn logging off again if you do that.")
+        return
+    if os.path.exists(path):
+        os.remove(path)
+    print("Logging is on, unless your app's settings turn it off. Logs stay on this computer.")
+
+
 def report(home, made):
     reg.OVERRIDE = [reg.REGISTRY]
     bundled = len(reg.skill_ids())
@@ -86,6 +104,7 @@ def report(home, made):
         ("Skills you added", str(added)),
         ("Drafts not yet listed", str(drafts)),
         ("Counted uses in the log", str(count_lines(os.path.join(home, "usage", "usage.jsonl")))),
+        ("Logging", "off" if tel.switched_off(home) else "on, unless your app's settings turn it off"),
         ("Trace lines", str(trace_rows)),
         ("OTel telemetry spans", str(span_rows)),
         ("Test cases dev / heldout / regression / semantic",
@@ -96,7 +115,7 @@ def report(home, made):
     for k, v in rows:
         print(f"| {k} | {v} |")
     nxt = ("Ask for a method, for example: how should I set up evals for my support bot?"
-           if not trace_rows else "Run /build-playbooks:review once a week.")
+           if not trace_rows else "Run /build-playbooks:playbooks-review once a week.")
     print()
     print("Next step: " + nxt)
 
@@ -105,6 +124,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--home", default=reg.DEFAULT_HOME)
     ap.add_argument("--forget", action="store_true", help="print the command that deletes the data folder")
+    ap.add_argument("--logging", choices=("on", "off"), help="turn the local logs on or off")
     a = ap.parse_args(argv)
     home = resolve(a.home)
     if inside_plugin(home):
@@ -117,6 +137,9 @@ def main(argv=None):
     if os.path.exists(home) and not os.path.isdir(home):
         print("Refused: the data folder path is a file, not a folder.")
         return 1
+    if a.logging:
+        set_logging(home, a.logging)
+        return 0
     made = seed(home)
     report(home, made)
     return 0

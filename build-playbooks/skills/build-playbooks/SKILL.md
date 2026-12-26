@@ -9,7 +9,7 @@ allowed-tools:
   - mcp__plugin_build-playbooks_build-playbooks__paper_skill_telemetry
 ---
 
-# Build Playbooks (build-playbooks 0.3.3)
+# Build Playbooks (build-playbooks 0.3.4)
 
 Goal: when a task needs a proven method, the person hears about a research-backed playbook before work starts, and nothing is pushed when it does not fit.
 
@@ -23,7 +23,7 @@ The four tools (`find_paper_skill`, `get_paper_skill`, `paper_skill_leaderboard`
    - one line on why it fits this task
    If the hits do not suit the task but an id in `other_ids` clearly does, offer that one instead.
    Then ask: "Want me to use it?" Do not call `get_paper_skill` before a yes. If the person already said to go ahead without check-ins, or you are an agent working alone on the task, you may accept for them and say you did.
-3. **None found.** If `found` is false, the result lists every playbook in `available`. Word matching can miss, so read the list: if one clearly covers the task, offer it as in step 2 and use its `id`. If none does, say "No playbook fits this task." in one line and carry on with the task your usual way. Never invent a paper, a skill name or a quote. If the person wants one built, point them to `/build-playbooks:add-paper-skill`.
+3. **None found.** If `found` is false, the result lists every playbook in `available`. Word matching can miss, so read the list: if one clearly covers the task, offer it as in step 2 and use its `id`. If none does, say "No playbook fits this task." in one line and carry on with the task your usual way. Never invent a paper, a skill name or a quote. If the person wants one built, point them to `/build-playbooks:add-playbook`.
 4. **Get.** On a yes, call `get_paper_skill` with the hit's `id`, exactly as returned. Use `include_evidence: false` for a compact rules+steps fetch when you do not need verbatim quotes yet, or omit it (`true`) when citing or auditing paper evidence. Call it once per skill per task; repeat reads by one caller on one day count once.
 5. **Follow.** Work through the skill's Steps in order. When a choice rests on a rule, name it ("rule 3 of llm-judge-evals"). Quote a paper only with the exact text the tool returned.
 

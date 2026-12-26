@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4 - 2026-12-26
+- Renamed three commands, because Grok Build shows them without the plugin name: `setup` is now `playbooks-setup`, `review` is `playbooks-review` and `add-paper-skill` is `add-playbook`. The old names no longer work.
+- New `playbooks-setup logging off` turns off all local logs in any app, at once. Grok Build had no setting for this. `logging on` turns them back on.
+- Shorter README with an example chat.
+
 ## 0.3.3 - 2026-12-26
 - Search understands everyday wording. Each playbook lists the questions people really ask (`asks:` in its `SKILL.md`), and `server/unrelated_requests.txt` holds ordinary requests that should match nothing. On 45 everyday questions written separately and scored once, the right playbook came first for 34, up from 14. On 20 unrelated requests, search stayed quiet for 18, up from 14.
 - When nothing matches, `find_paper_skill` returns every playbook in `available`, so the assistant can choose. A match also lists `other_ids`.

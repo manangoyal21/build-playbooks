@@ -4,7 +4,7 @@ Used by paper_skills_mcp.py (the server) and check_registry.py (the checker).
 
 Two places hold skills:
 - registry/ inside the plugin: the skills that ship with it (read only, replaced on update).
-- <home>/registry/: skills the user added with add-paper-skill. A skill lands there only after
+- <home>/registry/: skills the user added with add-playbook. A skill lands there only after
   check_registry.py --promote finds 0 failures. A bundled skill wins if both use one id.
 """
 import json

@@ -4,7 +4,7 @@ Two related projects for building reliable AI systems: tested playbooks for AI a
 
 | Path | What it is |
 |---|---|
-| [`build-playbooks/`](build-playbooks/README.md) | A Claude Code, Grok Build and Antigravity plugin (v0.3.3). A local MCP server offers 15 engineering playbooks backed by quotes from arXiv papers. |
+| [`build-playbooks/`](build-playbooks/README.md) | A Claude Code, Grok Build and Antigravity plugin (v0.3.4). A local MCP server offers 15 engineering playbooks backed by quotes from arXiv papers. |
 | [`auto-ontology/`](auto-ontology/) | A prototype pipeline that takes a draft ontology, repairs it, removes claims its sources don't support, and exports JSON-LD and Turtle. |
 | [`Auto-Ontology-System-Architecture.md`](Auto-Ontology-System-Architecture.md) | The seven-layer design the prototype is based on. |
 

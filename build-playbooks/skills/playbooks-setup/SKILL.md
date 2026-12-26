@@ -1,9 +1,9 @@
 ---
-name: setup
-description: Set up Build Playbooks (build-playbooks) or check its status - create the data folder from the starter templates (memory, journal, rules, test cases, telemetry) and print a status table. Also prints the command to delete the data folder ("forget"). Run it yourself with /build-playbooks:setup.
+name: playbooks-setup
+description: Set up Build Playbooks (build-playbooks) or check its status - create the data folder from the starter templates (memory, journal, rules, test cases, telemetry) and print a status table. Also turns the local logs off or on ("logging off", "logging on") and prints the command to delete the data folder ("forget"). Run it yourself with /build-playbooks:playbooks-setup.
 disable-model-invocation: true
 allowed-tools: Read, Bash(python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/setup.py" *)
-argument-hint: "[forget]"
+argument-hint: "[logging off | logging on | forget]"
 ---
 
 # Build Playbooks (build-playbooks) setup and status
@@ -22,6 +22,15 @@ python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/setup.py" --home "${user_config.playbo
 ```
 
 It prints the delete command. Never run that command, never offer to run it, and never delete anything in the data folder yourself. Stop here.
+
+## If the argument is `logging off` or `logging on`
+Run only this, with `off` or `on` as asked, and show its output as is:
+
+```bash
+python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/setup.py" --home "${user_config.playbooks_home}" --logging off
+```
+
+It works in every app and takes effect at once, without a restart. Stop here.
 
 ## Otherwise
 1. Run:

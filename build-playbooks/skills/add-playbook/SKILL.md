@@ -1,6 +1,6 @@
 ---
-name: add-paper-skill
-description: Build a new research-backed playbook from a goal - find and rank papers, distil steps and rules, write evidence.json with exact quotes, and list the skill only when check_registry finds 0 failures. Run it yourself with /build-playbooks:add-paper-skill <goal>.
+name: add-playbook
+description: Build a new research-backed playbook from a goal - find and rank papers, distil steps and rules, write evidence.json with exact quotes, and list the skill only when check_registry finds 0 failures. Run it yourself with /build-playbooks:add-playbook <goal>.
 disable-model-invocation: true
 argument-hint: "<goal, for example: detect metric drift>"
 allowed-tools:
@@ -10,7 +10,7 @@ allowed-tools:
   - 'Bash(python3 -I "${CLAUDE_PLUGIN_ROOT}/server/check_registry.py" *)'
 ---
 
-# Add a paper skill
+# Add a playbook
 
 Goal: a new skill that an agent can trust, because every rule rests on an exact quote from a saved paper text, and a script, not your judgment, decides whether it is listed.
 

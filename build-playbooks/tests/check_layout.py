@@ -1,4 +1,4 @@
-"""Claude Marketplace + Antigravity plugin layout check for build-playbooks (v0.3.3).
+"""Claude Marketplace + Antigravity plugin layout check for build-playbooks (v0.3.4).
 Python 3.9 standard library only. Reads files, writes nothing. Exit 0 = all checks pass.
 
   python3 -I tests/check_layout.py
@@ -93,7 +93,7 @@ def main():
           and csrv.get("env") == {"PAPER_SKILLS_HOME": "~/build-playbooks"}, csrv)
 
     # Skills
-    want = {"build-playbooks": False, "add-paper-skill": True, "review": True, "setup": True}
+    want = {"build-playbooks": False, "add-playbook": True, "playbooks-review": True, "playbooks-setup": True}
     for name, user_only in want.items():
         path = p("skills", name, "SKILL.md")
         meta, _ = frontmatter(path)

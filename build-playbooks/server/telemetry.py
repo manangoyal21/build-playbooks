@@ -7,7 +7,8 @@ structured error taxonomy, and p50/p95/p99 latency histograms).
 
 Privacy invariants:
 - Strict attribute allow-list: NEVER records task text, raw arguments, user names, or paths.
-- Kill switches: `DO_NOT_TRACK=1` or `PAPER_SKILLS_TELEMETRY=off` stop spans, traces and the usage log.
+- Kill switches: a `logging-off` file in the data folder, `DO_NOT_TRACK=1` or `PAPER_SKILLS_TELEMETRY=off` stop
+  spans, traces and the usage log. Any one of them is enough.
 - Local storage: `<PAPER_SKILLS_HOME>/telemetry/spans-<YYYY-MM>.jsonl` (mode 0600).
 """
 from collections import Counter
@@ -20,7 +21,10 @@ import re
 import sys
 import time
 
+import skill_registry as reg
+
 SCHEMA_VERSION = 2
+OFF_FILE = "logging-off"  # written by scripts/setup.py --logging off, for apps with no plugin settings
 KEEP_DAYS = 400  # logs older than about 13 months are deleted when the server starts
 SPAN_FILE_RE = re.compile(r"^spans-(\d{4})-(\d{2})\.jsonl$")
 TRACE_FILE_RE = re.compile(r"^(\d{4})-(\d{2})\.jsonl$")
@@ -56,7 +60,13 @@ ALLOWED_ATTRS = frozenset({
 })
 
 
+def switched_off(home):
+    return bool(home) and os.path.exists(os.path.join(home, OFF_FILE))
+
+
 def is_enabled():
+    if switched_off(reg.home_dir()):
+        return False
     dnt = os.environ.get("DO_NOT_TRACK", "").strip().lower()
     if dnt in ("1", "true", "yes"):
         return False
@@ -172,7 +182,7 @@ def _sanitize_attrs(attrs):
 class TelemetryCollector:
     """Non-blocking, OTel-aligned local span collector for a single MCP server session."""
 
-    def __init__(self, home_dir, service_name="build-playbooks", service_version="0.3.3"):
+    def __init__(self, home_dir, service_name="build-playbooks", service_version="0.3.4"):
         self.telemetry_dir = os.path.join(home_dir, "telemetry") if home_dir else None
         self.service_name = service_name
         self.service_version = service_version
@@ -450,7 +460,7 @@ def _otlp_attr(k, v):
     return {"key": k, "value": {"stringValue": str(v)}}
 
 
-def to_otlp_json(spans, service_name="build-playbooks", service_version="0.3.3"):
+def to_otlp_json(spans, service_name="build-playbooks", service_version="0.3.4"):
     """Export spans as standard OpenTelemetry OTLP/JSON resourceSpans."""
     otlp_spans = []
     for sp in spans:

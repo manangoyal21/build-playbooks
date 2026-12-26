@@ -7,12 +7,10 @@
 - **Strict allow-list:** Task prompts, raw user arguments, file paths, usernames, email addresses, and error stack traces are **never** recorded.
 - **App versions, not people:** Caller IDs are 16-hex-character SHA-256 digests of MCP `clientInfo` (`name` + `version`) only. Everyone on the same app version has the same ID, so the count of IDs is not a count of users.
 - **Automatic cleanup:** Monthly log files older than about 13 months (400 days) are deleted when the server starts.
-- **Off switches:** Either of these stops every log the plugin writes (`usage/`, `traces/` and `telemetry/`):
-  ```bash
-  DO_NOT_TRACK=1
-  # or
-  PAPER_SKILLS_TELEMETRY=off
-  ```
+- **Off switches:** Any one of these stops every log the plugin writes (`usage/`, `traces/` and `telemetry/`):
+  - `/playbooks-setup logging off` in Grok Build, or `/build-playbooks:playbooks-setup logging off` in Claude Code. It writes a file named `logging-off` in the data folder and works without a restart. `logging on` removes it.
+  - `playbooks_telemetry` set to `off` in the Claude Code plugin settings.
+  - `DO_NOT_TRACK=1` or `PAPER_SKILLS_TELEMETRY=off` in the server's environment.
 
 ## OpenTelemetry Semantic Alignment
 - **W3C Trace Context Propagation (SEP-414):** Reads unprefixed `traceparent` from MCP `params._meta` to link spans into outer agent traces; generates compliant 32-hex `trace_id` and 16-hex `span_id` otherwise.
