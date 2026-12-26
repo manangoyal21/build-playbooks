@@ -7,7 +7,7 @@ structured error taxonomy, and p50/p95/p99 latency histograms).
 
 Privacy invariants:
 - Strict attribute allow-list: NEVER records task text, raw arguments, user names, or paths.
-- Kill switches: respects `DO_NOT_TRACK=1` and `PAPER_SKILLS_TELEMETRY=off`.
+- Kill switches: `DO_NOT_TRACK=1` or `PAPER_SKILLS_TELEMETRY=off` stop spans, traces and the usage log.
 - Local storage: `<PAPER_SKILLS_HOME>/telemetry/spans-<YYYY-MM>.jsonl` (mode 0600).
 """
 from collections import Counter
@@ -21,6 +21,9 @@ import sys
 import time
 
 SCHEMA_VERSION = 2
+KEEP_DAYS = 400  # logs older than about 13 months are deleted when the server starts
+SPAN_FILE_RE = re.compile(r"^spans-(\d{4})-(\d{2})\.jsonl$")
+TRACE_FILE_RE = re.compile(r"^(\d{4})-(\d{2})\.jsonl$")
 TRACEPARENT_RE = re.compile(r"^([0-9a-f]{2})-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$")
 
 # Strict allow-list of scalar/low-cardinality span attributes (zero PII / task text)
@@ -68,6 +71,19 @@ def is_enabled():
     return mode not in ("off", "0", "false", "disabled", "none")
 
 
+def prune_months(folder, name_re, cutoff):
+    """Delete monthly log files whose whole month ended before `cutoff`."""
+    if not folder or not os.path.isdir(folder):
+        return
+    for name in os.listdir(folder):
+        m = name_re.match(name)
+        if m and (int(m.group(1)), int(m.group(2))) < (cutoff.year, cutoff.month):
+            try:
+                os.remove(os.path.join(folder, name))
+            except OSError:
+                print("build-playbooks: could not delete an old log file", file=sys.stderr)
+
+
 def new_hex_id(nbytes):
     return os.urandom(nbytes).hex()
 
@@ -85,49 +101,43 @@ def extract_trace_context(params):
 
 
 # Privacy-preserving on-device use-case intent classifier (maps raw task -> allow-listed category;
-# raw task text is NEVER stored or logged). Ordered by specificity of builder JTBD signals.
-INTENT_PATTERNS = (
-    ("research_reference", (
-        "paper", "papers", "research", "arxiv", "citation", "citations", "cite",
-        "evidence", "quote", "study", "studies", "literature", "proven method",
-    )),
-    ("harden_secure", (
-        "injection", "security", "secure", "defend", "guardrail", "guardrails", "safeguard",
-        "policy", "abstain", "abstention", "untrusted", "exfiltration", "safe", "safety",
-        "hallucinat", "grounding", "confabulat", "uncertainty", "reliable", "reliability",
-    )),
-    ("verify_eval", (
-        "eval", "evals", "evaluate", "evaluation", "benchmark", "judge", "checklist",
-        "rubric", "grade", "grading", "score", "scoring", "validate", "validation",
-        "test-driven", "unit test", "pass^k", "verify", "verification", "fact-check",
-    )),
-    ("compare_decide", (
-        "compare", "comparison", "versus", " vs ", "choose", "choosing", "between",
-        "trade-off", "tradeoff", "which", "best way", "better", "a/b test", "alternative",
-    )),
-    ("unblock_fix", (
-        "stuck", "fix", "fixing", "broken", "noisy", "fail", "failing", "failure",
-        "degrade", "degrades", "hurting", "worse", "losing", "forgets", "forgetting",
-        "swings", "inconsistent", "parse error", "malformed", "wrong", "diagnose", "debug",
-    )),
-    ("build_product", (
-        "build", "building", "design", "designing", "create", "creating", "architect",
-        "architecture", "set up", "setup", "implement", "pipeline", "product", "system",
-        "agent", "rag", "memory", "ontology", "workflow", "orchestration", "from scratch",
-    )),
+# raw task text is NEVER stored or logged). The group with most cues wins; ties go to the first group listed.
+# A cue ending in * matches the start of a word, any other cue matches whole words.
+INTENT_CUES = (
+    ("harden_secure", "injection* secure* security defend* guardrail* safeguard* polic* untrusted exfiltrat* leak* "
+                      "jailbreak* attack* hack* malicious unsafe safe safety moderat* permission* dangerous block trick*"),
+    ("unblock_fix", "stuck|fix*|broken|break*|keep*|noisy|fail*|degrad*|worse|lose*|losing|lost|forget*|forgot|swing*|"
+                    "inconsistent*|parse error*|malformed|invalid|wrong*|debug*|diagnos*|crash*|hallucinat*|confabulat*|"
+                    "makes up|make up|making up|made up|makes stuff up|makes things up|invent*|ignores|skips|loops|"
+                    "not working|doesn't|does not|can't|cannot|misses|repeats"),
+    ("verify_eval", "eval*|benchmark*|judge*|checklist*|rubric*|grade*|grading|score*|scoring|validat*|test*|pass^k|"
+                    "verif*|fact-check*|fact check*|measure*|quality|good enough|any good"),
+    ("compare_decide", "compar*|versus|vs|choos*|trade-off*|tradeoff*|which|best way|better|a/b|alternative*|or should"),
+    ("research_reference", "paper*|research*|arxiv|evidence|quote*|study|studies|literature|proven method*"),
+    ("build_product", "build*|design*|creat*|architect*|set up|setup|implement*|pipeline*|product|system|add|agent*|rag|"
+                      "memory|workflow*|orchestrat*|from scratch"),
 )
+
+
+def _cue_regex(cues):
+    parts = []
+    for cue in (cues.split("|") if "|" in cues else cues.split()):
+        body = re.escape(cue.rstrip("*"))
+        parts.append(body + (r"\w*" if cue.endswith("*") else ""))
+    return re.compile(r"(?<!\w)(?:" + "|".join(parts) + r")(?!\w)")
+
+
+INTENT_PATTERNS = tuple((name, _cue_regex(cues)) for name, cues in INTENT_CUES)
 
 
 def classify_intent(task):
     """Classify a task locally into a general builder JTBD intent bucket without retaining text."""
-    low = f" {(task or '').lower()} "
-    best_intent = "general_discovery"
-    best_hits = 0
-    for intent, cues in INTENT_PATTERNS:
-        hits = sum(1 for cue in cues if cue in low)
+    low = (task or "").lower().replace("\u2019", "'")
+    best_intent, best_hits = "general_discovery", 0
+    for intent, pattern in INTENT_PATTERNS:
+        hits = len(set(pattern.findall(low)))
         if hits > best_hits:
-            best_hits = hits
-            best_intent = intent
+            best_intent, best_hits = intent, hits
     return best_intent
 
 
@@ -162,7 +172,7 @@ def _sanitize_attrs(attrs):
 class TelemetryCollector:
     """Non-blocking, OTel-aligned local span collector for a single MCP server session."""
 
-    def __init__(self, home_dir, service_name="build-playbooks", service_version="0.3.2"):
+    def __init__(self, home_dir, service_name="build-playbooks", service_version="0.3.3"):
         self.telemetry_dir = os.path.join(home_dir, "telemetry") if home_dir else None
         self.service_name = service_name
         self.service_version = service_version
@@ -295,8 +305,11 @@ def summarize(telemetry_dir, days=30):
     total_payload_bytes = 0
     total_bytes_saved = 0
     session_durs = []
+    open_find = {}  # session -> playbook shown first by its latest search, until a playbook is opened
+    converted = 0
+    skill_converted = Counter()
 
-    for sp in spans:
+    for sp in sorted(spans, key=lambda s: s.get("start_time_unix_nano") or 0):
         attrs = sp.get("attributes") or {}
         sid = attrs.get("mcp.session.id")
         if sid:
@@ -329,10 +342,12 @@ def summarize(telemetry_dir, days=30):
                 find_total += 1
                 intent = attrs.get("paper_skills.intent") or "general_discovery"
                 intent_calls[intent] += 1
+                open_find.pop(sid, None)
                 if attrs.get("paper_skills.found"):
                     find_hits += 1
                     intent_hits[intent] += 1
                     top = attrs.get("paper_skills.top_hit")
+                    open_find[sid] = top
                     if top:
                         skill_shown[top] += 1
                     mm = attrs.get("paper_skills.match_mode")
@@ -349,6 +364,10 @@ def summarize(telemetry_dir, days=30):
                 sk = attrs.get("paper_skills.skill_id")
                 if sk:
                     skill_reads[sk] += 1
+                if sid in open_find:
+                    converted += 1
+                    if open_find.pop(sid) == sk:
+                        skill_converted[sk] += 1
 
     tools_summary = {}
     for tname in sorted(tool_calls):
@@ -364,7 +383,7 @@ def summarize(telemetry_dir, days=30):
             "p99_ms": _percentile(vals, 99),
         }
 
-    ctr = round(get_total / find_hits, 4) if find_hits else 0.0
+    ctr = round(converted / find_hits, 4) if find_hits else 0.0
     zero_hit_rate = round((find_total - find_hits) / find_total, 4) if find_total else 0.0
     compact_rate = round(get_compact / get_total, 4) if get_total else 0.0
     session_durs.sort()
@@ -377,7 +396,7 @@ def summarize(telemetry_dir, days=30):
             "skill_id": sk,
             "shown_top1": sh,
             "reads": rd,
-            "ctr": round(rd / sh, 4) if sh else None,
+            "ctr": round(skill_converted[sk] / sh, 4) if sh else None,
         })
 
     intent_funnel = {}
@@ -405,6 +424,7 @@ def summarize(telemetry_dir, days=30):
             "get_calls": get_total,
             "counted_uses": get_counted,
             "find_to_get_ctr": ctr,
+            "finds_followed_by_read": converted,
             "compact_fetch_rate": compact_rate,
         },
         "efficiency": {
@@ -430,7 +450,7 @@ def _otlp_attr(k, v):
     return {"key": k, "value": {"stringValue": str(v)}}
 
 
-def to_otlp_json(spans, service_name="build-playbooks", service_version="0.3.2"):
+def to_otlp_json(spans, service_name="build-playbooks", service_version="0.3.3"):
     """Export spans as standard OpenTelemetry OTLP/JSON resourceSpans."""
     otlp_spans = []
     for sp in spans:
@@ -487,7 +507,7 @@ def to_prometheus(summary):
         "# HELP paper_skills_find_zero_hit_ratio Share of find_paper_skill calls with no match.",
         "# TYPE paper_skills_find_zero_hit_ratio gauge",
         f'paper_skills_find_zero_hit_ratio {f["zero_hit_rate"]}',
-        "# HELP paper_skills_find_to_get_ctr Conversion rate from find hits to get_paper_skill reads.",
+        "# HELP paper_skills_find_to_get_ctr Share of find hits followed by a get_paper_skill read in the same session.",
         "# TYPE paper_skills_find_to_get_ctr gauge",
         f'paper_skills_find_to_get_ctr {f["find_to_get_ctr"]}',
         "# HELP paper_skills_bytes_saved_total Estimated payload bytes saved via compact responses.",
@@ -518,9 +538,9 @@ def to_markdown(summary):
     f = summary["funnel"]
     e = summary["efficiency"]
     lines = [
-        f"## paper-skills Telemetry ({summary['window_days']}d window)",
-        f"- **Sessions / Unique Callers / Spans:** {summary['sessions']} / {summary['unique_callers']} / {summary['total_spans']} (enabled: `{summary['telemetry_enabled']}`)",
-        f"- **Funnel:** {f['find_calls']} finds -> {f['find_hits']} hits ({f['zero_hit_rate']*100:.1f}% zero-hit gap) -> {f['get_calls']} reads ({f['find_to_get_ctr']*100:.1f}% CTR, {f['counted_uses']} counted uses)",
+        f"## Build Playbooks Telemetry ({summary['window_days']}d window)",
+        f"- **Sessions / App Versions / Spans:** {summary['sessions']} / {summary['unique_callers']} / {summary['total_spans']} (enabled: `{summary['telemetry_enabled']}`)",
+        f"- **Funnel:** {f['find_calls']} finds -> {f['find_hits']} hits ({f['zero_hit_rate']*100:.1f}% zero-hit gap) -> {f['finds_followed_by_read']} followed by a read ({f['find_to_get_ctr']*100:.1f}%); {f['get_calls']} reads in total, {f['counted_uses']} counted as uses",
         f"- **Efficiency:** {e['payload_bytes']} B served, {e['bytes_saved']} B saved ({f['compact_fetch_rate']*100:.1f}% compact fetches), {e['hot_reloads']} hot-reloads",
     ]
     if summary["match_modes"]:
