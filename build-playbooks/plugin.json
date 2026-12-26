@@ -1,16 +1,13 @@
 {
   "name": "build-playbooks",
   "displayName": "Build Playbooks - Research-Backed AI Methods",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Proven, research-backed engineering playbooks for anyone building AI products, stuck on an architecture or reliability bug, comparing design trade-offs, or citing real papers. Ships 15 verified methods (RAG, evals, guardrails, structured outputs, memory, prompt injection, agent trajectories; 159 verbatim arXiv quotes) over a local zero-dependency MCP server with hybrid semantic search and privacy-preserving OpenTelemetry intent telemetry.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Manan"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/manangoyal21/build-playbooks"
-  },
+  "repository": "https://github.com/manangoyal21/build-playbooks",
   "suggestedPrompts": [
     "I am building an AI product - give me a research-backed architecture blueprint",
     "I am stuck: my AI outputs are noisy or hallucinating - what proven fixes exist?",

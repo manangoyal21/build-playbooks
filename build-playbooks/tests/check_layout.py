@@ -1,4 +1,4 @@
-"""Claude Marketplace + Antigravity plugin layout check for build-playbooks (v0.3.1).
+"""Claude Marketplace + Antigravity plugin layout check for build-playbooks (v0.3.2).
 Python 3.9 standard library only. Reads files, writes nothing. Exit 0 = all checks pass.
 
   python3 -I tests/check_layout.py
@@ -80,6 +80,17 @@ def main():
     check(".mcp.json has no remote server", all("url" not in s for s in mcp.values()))
     for f in ("paper_skills_mcp.py", "semantic_search.py", "telemetry.py", "skill_registry.py", "check_registry.py", "test_client.py"):
         check(f"server/{f} exists", os.path.isfile(p("server", f)))
+
+    # Grok Build manifest and mcp.json
+    check("root plugin.json repository is a string (Grok Build rejects an object)", isinstance(apj.get("repository"), str), apj.get("repository"))
+    cj = load_json(".cursor-plugin", "plugin.json")
+    check("Grok Build plugin.json name and version match", (cj.get("name"), cj.get("version")) == (pj.get("name"), pj.get("version")), cj)
+    check("Grok Build plugin.json paths exist",
+          all(os.path.exists(p(cj.get(k, "missing"))) for k in ("logo", "skills", "mcpServers")), cj)
+    csrv = load_json("mcp.json").get("mcpServers", {}).get("build-playbooks", {})
+    check("mcp.json starts the server from ${CURSOR_PLUGIN_ROOT} with the default data folder",
+          csrv.get("command") == "python3" and csrv.get("args") == ["-I", "${CURSOR_PLUGIN_ROOT}/server/paper_skills_mcp.py"]
+          and csrv.get("env") == {"PAPER_SKILLS_HOME": "~/build-playbooks"}, csrv)
 
     # Skills
     want = {"build-playbooks": False, "add-paper-skill": True, "review": True, "setup": True}

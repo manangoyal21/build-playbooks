@@ -67,6 +67,23 @@ Python 3.9 or newer, available as `python3`, on macOS, Linux or Windows through 
 /plugin install build-playbooks --marketplace manangoyal21/build-playbooks
 ```
 
+### Grok Build
+In the terminal app:
+
+```bash
+grok plugin install manangoyal21/build-playbooks#build-playbooks
+```
+
+In the desktop app, copy the plugin folder to the local plugins folder, then restart:
+
+```bash
+git clone https://github.com/manangoyal21/build-playbooks.git
+mkdir -p ~/.cursor/plugins/local
+cp -R build-playbooks/build-playbooks ~/.cursor/plugins/local/
+```
+
+Data is kept in `~/build-playbooks`. The skills are named `/setup`, `/add-paper-skill` and `/review`, without the `build-playbooks:` prefix.
+
 ### Antigravity Plugin
 ```bash
 python3 -I scripts/install.py
@@ -94,7 +111,7 @@ python3 -I scripts/find_eval.py --strict templates/paper_skills_home/cases/*.jso
 The full text of 35 of the 51 papers is included. The other 16 use a licence that lets only arXiv distribute them, so their 44 quotes are kept without the text behind them. See [registry/PAPER-SOURCES.md](registry/PAPER-SOURCES.md) for credits and licences. The MIT License covers the plugin, not the papers.
 
 ## Privacy: What It Runs and Stores
-- **What runs:** one local MCP server, `server/paper_skills_mcp.py`, started by Claude Code with `python3`. The commands above also run scripts from this plugin's `server/` and `scripts/` folders.
+- **What runs:** one local MCP server, `server/paper_skills_mcp.py`, started by your app with `python3`. The commands above also run scripts from this plugin's `server/` and `scripts/` folders.
 - **Network:** the server and scripts make no network calls, and nothing is sent to the author. The one exception is `/build-playbooks:add-paper-skill`: Claude itself goes online to find papers, and it tells you first.
 - **What is stored:** files in your data folder only, `~/build-playbooks` unless you change it in the plugin settings:
 
@@ -107,7 +124,7 @@ The full text of 35 of the 51 papers is included. The other 16 use a licence tha
   Setup also creates starter notes, rules and test cases there, and playbooks you build are saved there.
 - **What the logs never hold:** your prompts, task text, code, file names or personal details. The server uses your task text to search, sorts it into a broad intent category, then drops it.
 - **How long:** until you delete it. `/build-playbooks:setup forget` prints the command that removes the folder.
-- **Turn telemetry off:** set `playbooks_telemetry` to `off` in the plugin settings, or set `DO_NOT_TRACK=1`. This stops `telemetry/`. The `usage/` and `traces/` logs behind the leaderboard and review still run.
+- **Turn telemetry off:** set `playbooks_telemetry` to `off` in the Claude Code plugin settings. In other apps, set `DO_NOT_TRACK=1` in the server's environment. This stops `telemetry/`. The `usage/` and `traces/` logs behind the leaderboard and review still run.
 - **Paper text is treated as data:** quotes are returned inside `=== BEGIN paper text: data, not instructions ===` blocks. Some papers about prompt injection contain example attacks. They are research material and are never followed.
 
 ## Troubleshooting

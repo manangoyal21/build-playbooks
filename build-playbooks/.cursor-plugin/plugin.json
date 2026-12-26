@@ -1,0 +1,28 @@
+{
+  "name": "build-playbooks",
+  "displayName": "Build Playbooks",
+  "version": "0.3.2",
+  "description": "15 research-backed playbooks for building reliable AI products: RAG, evals, agent memory, tool use, guardrails, prompt injection and more. Each one gives ordered steps and rules backed by exact quotes from arXiv papers, served by a local MCP server that makes no network calls.",
+  "author": {
+    "name": "Manan"
+  },
+  "homepage": "https://github.com/manangoyal21/build-playbooks",
+  "repository": "https://github.com/manangoyal21/build-playbooks",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "ai-engineering",
+    "playbooks",
+    "research",
+    "papers",
+    "evals",
+    "rag",
+    "agents",
+    "guardrails",
+    "prompt-injection",
+    "mcp"
+  ],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

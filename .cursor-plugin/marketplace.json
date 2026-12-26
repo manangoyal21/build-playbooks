@@ -1,0 +1,16 @@
+{
+  "name": "build-playbooks-marketplace",
+  "owner": {
+    "name": "Manan"
+  },
+  "metadata": {
+    "description": "Research-backed playbooks for building reliable AI products."
+  },
+  "plugins": [
+    {
+      "name": "build-playbooks",
+      "source": "./build-playbooks",
+      "description": "15 research-backed playbooks for building reliable AI products: RAG, evals, agent memory, tool use, guardrails, prompt injection and more. Each one gives ordered steps and rules backed by exact quotes from arXiv papers, served by a local MCP server that makes no network calls."
+    }
+  ]
+}

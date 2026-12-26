@@ -9,14 +9,14 @@ allowed-tools:
   - mcp__plugin_build-playbooks_build-playbooks__paper_skill_telemetry
 ---
 
-# Build Playbooks (build-playbooks 0.3.1)
+# Build Playbooks (build-playbooks 0.3.2)
 
 Goal: when a task needs a proven method, the person hears about a research-backed playbook before work starts, and nothing is pushed when it does not fit.
 
 The four tools (`find_paper_skill`, `get_paper_skill`, `paper_skill_leaderboard`, `paper_skill_telemetry`) come from this plugin's local server. In your tool list they may show with a prefix, for example `mcp__plugin_build-playbooks_build-playbooks__find_paper_skill`.
 
 ## Run steps
-1. **Find (includes active rules).** Call `find_paper_skill` once with `task` set to a short, generic line about the method needed, for example `set up evals for a support bot`. Leave out names, customer details, company data, secrets and pasted content. Default `limit` is fine. The server reads active rows from `${user_config.playbooks_home}/rules.md` automatically and returns them in `active_rules` whenever any exist. Apply any returned `active_rules`.
+1. **Find (includes active rules).** Call `find_paper_skill` once with `task` set to a short, generic line about the method needed, for example `set up evals for a support bot`. Leave out names, customer details, company data, secrets and pasted content. Default `limit` is fine. The server reads active rows from `rules.md` in the data folder automatically and returns them in `active_rules` whenever any exist. Apply any returned `active_rules`.
 2. **Offer.** If `found` is true, show the top hit, and the second only if it is clearly different:
    - the `pitch` line as given (it starts "Have you seen ...?")
    - the top papers behind it (title, arXiv id, and total paper count) and its uses in the last 30 days (omit usage if not yet used)

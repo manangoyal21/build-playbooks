@@ -4,7 +4,7 @@ Two related projects for building reliable AI systems. Both run on the Python st
 
 | Path | What it is |
 |---|---|
-| [`build-playbooks/`](build-playbooks/README.md) | A Claude Code and Antigravity plugin (v0.3.1). A local MCP server offers 15 engineering playbooks backed by quotes from arXiv papers. |
+| [`build-playbooks/`](build-playbooks/README.md) | A Claude Code, Grok Build and Antigravity plugin (v0.3.2). A local MCP server offers 15 engineering playbooks backed by quotes from arXiv papers. |
 | [`auto-ontology/`](auto-ontology/) | A prototype pipeline that takes a draft ontology, repairs it, removes claims its sources don't support, and exports JSON-LD and Turtle. |
 | [`Auto-Ontology-System-Architecture.md`](Auto-Ontology-System-Architecture.md) | The seven-layer design the prototype is based on. |
 
@@ -15,6 +15,8 @@ In Claude Code:
 ```bash
 /plugin install build-playbooks --marketplace manangoyal21/build-playbooks
 ```
+
+For Grok Build, see [the plugin README](build-playbooks/README.md#grok-build).
 
 For Antigravity, clone this repository and run `python3 -I build-playbooks/scripts/install.py`.
 

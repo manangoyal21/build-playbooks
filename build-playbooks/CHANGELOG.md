@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 - 2026-12-26
+- Added Grok Build support: `.cursor-plugin/plugin.json`, `mcp.json` and a root `.cursor-plugin/marketplace.json`.
+- `repository` in the root `plugin.json` is now a plain URL. Grok Build could not load the plugin with the old format.
+- The data folder now defaults to `~/build-playbooks` everywhere. The server and `setup.py` used `~/paper-skills` when no folder was set.
+- Skills explain which folders to use when an app does not fill in path placeholders.
+
 ## 0.3.1 - 2026-12-26
 - `check_registry.py` no longer loads a helper script from `~/.claude/skills/papers/`. The plugin now runs only its own files. Quote matching is unchanged.
 - README: added example prompts, requirements, troubleshooting, support and a full list of what is stored on your machine. Corrected the default data folder.

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "build-playbooks": {
+      "command": "python3",
+      "args": [
+        "-I",
+        "${CURSOR_PLUGIN_ROOT}/server/paper_skills_mcp.py"
+      ],
+      "env": {
+        "PAPER_SKILLS_HOME": "~/build-playbooks"
+      }
+    }
+  }
+}

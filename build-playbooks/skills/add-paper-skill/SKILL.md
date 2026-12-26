@@ -17,6 +17,8 @@ Goal: a new skill that an agent can trust, because every rule rests on an exact 
 Goal from the user: `$ARGUMENTS`. If it is empty, ask for it in one line and stop.
 
 ## Paths
+If a path below still shows an unfilled `${...}` placeholder (Grok Build does not fill them in), use `~/build-playbooks` for the data folder. For the plugin folder, use the full path of the folder two levels above this SKILL.md.
+
 - Data folder: `${user_config.playbooks_home}`. Call it DATA below. For the Read and Write tools, expand a leading `~` to the home folder.
 - Drafts: `DATA/drafts/<id>/`. Listed skills: `DATA/registry/<id>/`. Never write inside `${CLAUDE_PLUGIN_ROOT}`: it is replaced on update.
 - A skill folder holds `SKILL.md`, `evidence.json` and `texts/arxiv_<arXiv id>.txt` per paper.
