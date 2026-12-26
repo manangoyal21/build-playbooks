@@ -13,12 +13,9 @@ Some bundled papers may not be redistributed, so their text is not shipped. They
 registry/withheld_texts.json, and their quotes are reported as skipped, never as checked. The list
 covers bundled skills only: any other missing text is a failure, including in drafts.
 
-Quote matching uses quote_found and the number check from the /papers skill
-(~/.claude/skills/papers/scripts/papers.py). If that file is missing, a copy of the same
-logic below is used.
+Quotes are matched after normalising case, punctuation and line-break hyphens.
 """
 import argparse
-import importlib.util
 import json
 import os
 import re
@@ -29,8 +26,6 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import skill_registry as reg  # noqa: E402
 
-PAPERS_PY = os.path.expanduser("~/.claude/skills/papers/scripts/papers.py")
-
 # Phrases that look like instructions planted in paper text. A hit is a warning, not a failure:
 # quotes are shown to agents inside a "data, not instructions" block either way.
 INJECTION_RE = re.compile(r"ignore (all |any )?(previous|prior|above) (instructions|prompts)|"
@@ -38,31 +33,26 @@ INJECTION_RE = re.compile(r"ignore (all |any )?(previous|prior|above) (instructi
                           r"give (this|a) positive review|rank this (paper )?(first|highest)", re.I)
 
 
-def _load_papers_helpers():
-    if os.path.isfile(PAPERS_PY):
-        spec = importlib.util.spec_from_file_location("papers_helpers", PAPERS_PY)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        return mod.quote_found, mod._nums
-    # fallback: same normalisation as papers.py, exact match only
-    def _n(s):
-        s = s.lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-        s = re.sub(r"-\s*\n\s*", "", s)
-        return re.sub(r"[^a-z0-9%.]+", " ", s).strip()
+def _norm(s):
+    s = s.lower().replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    s = re.sub(r"-\s*\n\s*", "", s)
+    return re.sub(r"[^a-z0-9%.]+", " ", s).strip()
 
-    def quote_found(q, t):
-        ok = bool(_n(q)) and _n(q) in _n(t)
-        return ok, 1.0 if ok else 0.0
 
-    words = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7",
-             "eight": "8", "nine": "9", "ten": "10", "twelve": "12", "hundred": "100", "half": "50"}
+def quote_found(quote, text):
+    ok = bool(_norm(quote)) and _norm(quote) in _norm(text)
+    return ok, 1.0 if ok else 0.0
 
-    def _nums(s, use_words):
-        out = {n.replace(",", "").lstrip("0") or "0" for n in re.findall(r"\d+(?:[.,]\d+)?", s or "")}
-        if use_words:
-            out |= {v for w, v in words.items() if re.search(r"\b" + w + r"\b", s, re.I)}
-        return out
-    return quote_found, _nums
+
+NUMBER_WORDS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7",
+                "eight": "8", "nine": "9", "ten": "10", "twelve": "12", "hundred": "100", "half": "50"}
+
+
+def nums(s, use_words):
+    out = {n.replace(",", "").lstrip("0") or "0" for n in re.findall(r"\d+(?:[.,]\d+)?", s or "")}
+    if use_words:
+        out |= {v for w, v in NUMBER_WORDS.items() if re.search(r"\b" + w + r"\b", s, re.I)}
+    return out
 
 
 def withheld_papers(skill_dir):
@@ -76,7 +66,7 @@ def withheld_papers(skill_dir):
         return set(json.load(f)["papers"])
 
 
-def check_skill(sid, quote_found, nums):
+def check_skill(sid):
     """Return (failures, warnings, quotes checked, quotes skipped because the text is withheld)."""
     fails, warns, nquotes, nskipped = [], [], 0, 0
     try:
@@ -162,7 +152,7 @@ def check_skill(sid, quote_found, nums):
     return fails, warns, nquotes, nskipped
 
 
-def promote(home, sid, quote_found, nums):
+def promote(home, sid):
     """Check HOME/drafts/<sid> alone; list it in HOME/registry/<sid> only if it has 0 failures."""
     home = os.path.realpath(os.path.expanduser(home))
     root = os.path.realpath(reg.ROOT)
@@ -184,7 +174,7 @@ def promote(home, sid, quote_found, nums):
         print(f"NOT LISTED: {sid} is a bundled skill id. Pick another id")
         return 1
     reg.OVERRIDE = [drafts]
-    fails, warns, nq, _ = check_skill(sid, quote_found, nums)
+    fails, warns, nq, _ = check_skill(sid)
     print(f"{'PASS' if not fails else 'FAIL'} {sid}: {nq} quotes, {len(fails)} failures, {len(warns)} warnings")
     for f in fails:
         print(f"  FAIL {f}")
@@ -216,12 +206,11 @@ def main(argv=None):
     ap.add_argument("--home", help="data folder (for --promote)")
     ap.add_argument("--promote", metavar="ID", help="check HOME/drafts/ID and list it only with 0 failures")
     a = ap.parse_args(argv)
-    quote_found, nums = _load_papers_helpers()
     if a.promote:
         if not a.home:
             print("NOT LISTED: --promote needs --home")
             return 1
-        return promote(a.home, a.promote, quote_found, nums)
+        return promote(a.home, a.promote)
     if a.registry:
         reg.OVERRIDE = [os.path.realpath(os.path.expanduser(a.registry))]
     ids = reg.skill_ids()
@@ -230,7 +219,7 @@ def main(argv=None):
         print("FAIL no skills found in registry/")
         return 1
     for sid in ids:
-        fails, warns, nq, ns = check_skill(sid, quote_found, nums)
+        fails, warns, nq, ns = check_skill(sid)
         total_f += len(fails)
         total_q += nq
         total_s += ns
