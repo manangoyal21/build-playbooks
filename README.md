@@ -1,0 +1,49 @@
+# Build Playbooks and Auto-Ontology
+
+Two related projects for building reliable AI systems. Both run on the Python standard library (3.9 or newer), with nothing to install.
+
+| Path | What it is |
+|---|---|
+| [`build-playbooks/`](build-playbooks/README.md) | A Claude Code and Antigravity plugin (v0.3.0). A local MCP server offers 15 engineering playbooks backed by quotes from arXiv papers. |
+| [`auto-ontology/`](auto-ontology/) | A prototype pipeline that takes a draft ontology, repairs it, removes claims its sources don't support, and exports JSON-LD and Turtle. |
+| [`Auto-Ontology-System-Architecture.md`](Auto-Ontology-System-Architecture.md) | The seven-layer design the prototype is based on. |
+
+## Install the plugin
+
+In Claude Code:
+
+```bash
+/plugin install build-playbooks --marketplace manangoyal21/build-playbooks
+```
+
+For Antigravity, clone this repository and run `python3 -I build-playbooks/scripts/install.py`.
+
+## Run the ontology pipeline
+
+```bash
+cd auto-ontology
+python3 pipeline.py
+```
+
+This prints a quality checklist before and after repair (5/10, then 10/10) and rewrites `ontology.jsonld` and `ontology.ttl`.
+
+Leave out the `-I` flag shown in the file's docstring: it stops Python from finding the neighbouring modules.
+
+The draft ontology and its six source passages are sample data written into `pipeline.py`. The prototype does not call a language model.
+
+## Test the plugin
+
+```bash
+cd build-playbooks
+python3 -I tests/check_layout.py
+python3 -I server/check_registry.py --registry registry
+python3 -I server/test_client.py
+python3 -I tests/test_withheld_texts.py
+python3 -I scripts/find_eval.py --strict templates/paper_skills_home/cases/*.jsonl
+```
+
+See [`TELEMETRY.md`](build-playbooks/TELEMETRY.md) for what the plugin records on your machine.
+
+## License
+
+`build-playbooks/` is under the [MIT License](build-playbooks/LICENSE). The papers it quotes belong to their authors and keep their own licenses, listed in [`PAPER-SOURCES.md`](build-playbooks/registry/PAPER-SOURCES.md). No license has been set for the rest of the repository.
