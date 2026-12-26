@@ -86,6 +86,8 @@ def check_skill(sid):
         fails.append("pitch missing or over 200 chars")
     if len(sk["triggers"]) < 3:
         fails.append("fewer than 3 triggers")
+    if not sk.get("asks"):
+        warns.append("no asks: everyday questions will rarely find this skill")
     if not sk["papers"]:
         fails.append("papers list empty")
     paper_ids, no_text = set(), set()

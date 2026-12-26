@@ -1,0 +1,321 @@
+# Ordinary requests that no playbook covers. Search stays quiet when a task is closer to one of these than to any skill's `asks`.
+center this div vertically without using flexbox
+why does my sticky header disappear when i scroll on safari
+the dropdown menu is hidden behind the hero image, fix it
+convert these inline styles to tailwind classes
+add dark mode to the settings page and remember the choice
+footer floats in the middle of the page when content is short
+make the pricing cards stack on phones
+my css grid overflows the container on small screens
+add a subtle hover animation to the product tiles
+replace all our hex colors with css variables
+useeffect runs twice on mount, is that a bug
+split this 900 line react component into smaller ones
+modal does not close when i press escape
+convert this class component to hooks
+too many re-renders error on the checkout page
+why is my state one step behind after clicking
+add infinite scroll to the orders list
+table with 5000 rows is laggy, virtualize it
+move cart state from redux to zustand
+hydration mismatch warning on the date in the navbar
+write a query for customers with no orders in 90 days
+this sql join returns duplicate rows and i cant see why
+speed up this postgres query, it takes 11 seconds
+add an index for the lookup by email and tenant
+get the second highest salary per department in mysql
+delete duplicate rows but keep the newest one
+explain what this explain analyze output is telling me
+undo my last commit but keep the changes
+i committed to main by accident, move it to a branch
+squash my last four commits into one
+resolve the merge conflicts in package-lock.json
+remove a 200mb video from the git history
+how do i recover a branch i deleted yesterday
+set up a pre-commit hook that runs prettier
+what changed between v2.3 and v2.4 in this repo
+docker image is 2gb, make it smaller
+container exits with code 137 after a few minutes
+write a docker compose file for postgres and redis
+my container cant reach the database on localhost
+cache npm install properly in this dockerfile
+hot reload doesnt work inside docker on my mac
+modulenotfounderror even though i just pip installed it
+fix keyerror when the config file is missing a field
+python script crashes on a csv with weird encoding
+what does nonetype object is not subscriptable mean here
+recursionerror in my folder walker, please fix
+turn this python script into a proper cli with argparse
+upgrade the project from python 3.8 to 3.12
+write unit tests for the invoice total function
+this jest test passes alone but fails in the full suite
+mock the stripe call in the checkout tests
+add tests for leap years in the date helper
+get coverage on utils.ts above 80 percent
+playwright test times out waiting for the login button
+add a migration for a nullable phone column on users
+the alembic migration failed halfway, how do i roll back
+rename the column without downtime in production
+backfill the country field for old accounts in batches
+rails says migrations are pending but i already ran them
+build a sign in page with email and google
+users get logged out every time they refresh
+add a forgot password flow with an expiring link
+store the jwt in a cookie instead of local storage
+only admins should see the billing tab
+add two factor login with an authenticator app
+stripe checkout redirects to a 404 after payment
+add support for coupon codes at checkout
+refund button should ask for confirmation first
+handle failed subscription renewals and email the customer
+show prices in euros for visitors from europe
+vercel build fails but it works on my laptop
+set up github actions to deploy on push to main
+roll back the last heroku release
+environment variables are undefined in production only
+put the staging site behind basic auth
+write a regex that matches uk postcodes
+regex to strip html tags but keep line breaks
+why does this pattern only match the first occurrence
+validate phone numbers with an optional country code
+homepage lighthouse score is 43, what should i fix first
+lazy load the images in the gallery
+our js bundle is 3mb, find what is bloating it
+api endpoint does 200 queries per request, fix the n+1
+this loop is slow on a million items, make it faster
+keyboard covers the input field on android
+swipe to delete feels janky on older iphones
+add pull to refresh to the flutter feed screen
+react native build fails after upgrading xcode
+request camera permission only when the scan button is tapped
+make the date picker usable with only a keyboard
+add alt text to all the product images
+screen reader skips the error messages on the signup form
+fix the low contrast warnings on our landing page
+refactor this nested if mess into early returns
+pull the duplicated date formatting into one helper
+rename getdata to fetchorders everywhere it is used
+remove dead code from the legacy folder
+verify the signature on incoming shopify webhooks
+we receive the same webhook twice, make the handler idempotent
+send a slack message when a new order webhook arrives
+cache the product list in redis for ten minutes
+users see the old logo after deploy, bust the cache
+when should i invalidate the cart cache
+node process memory keeps climbing until it crashes
+find the event listener leak in this map component
+add a search box to my candle shop
+shop search should still find sneakers when people type sneekers
+let shoppers filter search results by size and price
+show an inline error when the email is invalid
+disable the submit button until every required field is filled
+signup form accepts passwords with only spaces, fix that
+write a typed client for the shipping api
+retry failed requests three times with backoff
+api returns 429 after a while, add rate limiting on our side
+cron job ran twice last night when the clocks changed
+schedule the backup script for 2am every sunday
+fix all the eslint warnings in the src folder
+turn off the unused variable rule for test files
+type string is not assignable to type number on line 42
+get rid of the any types in the orders module
+sum column d only where column b says paid
+vlookup returns n/a even though the value is there
+remove duplicate emails from this sheet
+split full names into first and last name columns
+make a pivot table of sales by region and month
+highlight overdue invoices in red automatically
+turn this csv into a clean excel file
+dates are showing up as numbers in excel, help
+combine these twelve monthly tabs into one sheet
+formula for percent change from last year
+make a bar chart of signups per week
+my pie chart has 14 slices, suggest something better
+add a trendline to the revenue chart
+build a simple cash flow forecast for six months
+calculate the average order value by customer type
+which products had the biggest drop in sales in march
+clean up the inconsistent country names in column f
+count how many times each supplier appears
+lock the header row and the first column
+add a dropdown with status options to column g
+compare these two lists and show whats missing
+work out loan payments over 25 years at 4.5 percent
+convert all the prices from dollars to pounds
+google sheets formula to pull the latest entry per client
+why is my countifs returning zero
+make a gantt chart for the office move
+plot temperature against ice cream sales as a scatter
+group ages into brackets and count each one
+merge the survey results with the customer list by email
+find outliers in the delivery times column
+make this table look decent for printing on a4
+build a commission calculator with three tiers
+track inventory and warn me when stock is under ten
+turn the bank statement pdf into a spreadsheet
+categorize my expenses from this export
+show running total next to each transaction
+round everything to the nearest five cents
+create a timesheet template that adds up overtime
+remove the blank rows without breaking my formulas
+what is the median of the response times in this file
+chart headcount growth by department since 2021
+my spreadsheet takes forever to open, how do i slim it down
+write a macro that saves each tab as a pdf
+extract the domain from a list of email addresses
+index match with two conditions, how
+make a dashboard tab with our five main numbers
+calculate churn from this list of start and end dates
+line chart with two axes for revenue and margin
+transpose this table so months run across the top
+check if the totals on the invoice sheet add up
+rank the stores by profit per square meter
+make a heatmap of support tickets by hour and weekday
+use pandas to join the orders and returns files
+is the difference between these two groups statistically significant
+summarize the survey answers into a small table
+change the chart colors to match our brand
+count working days between two dates excluding holidays
+figure out the break even point for the new product
+add a column with the week number for each date
+turn this messy text dump into rows and columns
+write a polite email asking for a late payment
+make this email shorter and less grumpy
+translate this menu into spanish
+how do i say best regards in formal german
+turn my rough notes into meeting minutes
+pull the action items out of this call transcript
+rewrite my resume bullets to sound more concrete
+cover letter for a junior accountant job at a hospital
+fix the grammar in this paragraph but keep my tone
+write a linkedin post about our new office in leeds
+ten slide outline for the quarterly review
+this slide has too much text, cut it down
+write speaker notes for the budget slides
+tagline ideas for a small dog grooming business
+product description for a handmade walnut cutting board
+write a newsletter intro about our summer sale
+decline this meeting invite without sounding rude
+reply to an angry customer whose parcel got lost
+summarize this 20 page report in half a page
+translate the safety instructions to polish
+write an out of office message for next week
+proofread my essay on the french revolution
+draft a resignation letter with four weeks notice
+ask my landlord to fix the heating, firmly but nicely
+write a job ad for a part time barista
+facebook ad copy for our yoga studio opening
+turn this blog post into five short tweets
+wedding speech for my brother, funny but not embarrassing
+make the about us page sound less corporate
+write a press release for the charity run
+is it affect or effect in this sentence
+rewrite this in plain english for our customers
+subject lines for the black friday email
+thank you note to a client after a big project
+translate this french contract clause so i can understand it
+write a short bio for my conference profile
+convert this word document into a slide deck
+draft an agenda for the monday team sync
+write performance review comments for a strong but quiet colleague
+follow up email after a job interview last thursday
+make my linkedin headline less boring
+write an apology to customers for yesterdays outage
+poem for my grandmothers eightieth birthday card
+rewrite this complaint so the airline takes it seriously
+give me three versions of this headline
+check this japanese email for politeness mistakes
+case study about a bakery that switched to our ovens
+write the faq page for our returns policy
+change this text from us to british spelling
+write an invitation to the office christmas party
+summarize what was decided in this email thread
+script for a 30 second video about our bike shop
+translate my cv into dutch and keep the layout
+reference letter for a former intern
+make the intro of my thesis flow better
+write a chasing email to a supplier about missing samples
+short toast for a colleague who is retiring
+write a google review reply for a three star rating
+tidy up the headings and spacing in this document
+write a reminder that expense reports are due friday
+plan four days in lisbon with two kids
+cheap dinners for a family of five this week
+packing list for a rainy week in scotland
+help me set a monthly budget on 2400 after tax
+birthday gift for a dad who says he wants nothing
+beginner running plan to get to 5k by april
+seating plan for 80 wedding guests
+vegetarian lunch ideas that keep in the fridge
+plan a surprise party for about 20 people
+best way to get from rome to florence with luggage
+make a chore schedule for three flatmates
+how much should i save each month for a house deposit
+three day strength routine with just dumbbells
+what can i cook with chickpeas, spinach and feta
+itinerary for a road trip along the norwegian coast
+checklist for moving house in february
+secret santa ideas under fifteen pounds
+meal prep for someone who hates leftovers
+plan a baby shower on a small budget
+should i take the train or fly to amsterdam
+stretches for a stiff neck after desk work
+timeline for renovating our tiny bathroom
+games for a seven year olds birthday in the garden
+shopping list for a barbecue for twelve
+help me compare these two phone contracts
+plan a weekly study schedule before my driving theory test
+find a fair way to split the holiday cottage costs
+what vegetables can i plant on a balcony in may
+make a morning routine that starts at six thirty
+anniversary dinner menu i can cook without panicking
+how do i cut my grocery bill by a third
+plan a hen weekend in york for nine people
+two weeks in japan, what order should we visit cities
+christmas dinner timings for a 5 kilo turkey
+swimming workout for 45 minutes, medium effort
+organize a neighborhood yard sale in june
+list everything we need for camping with a toddler
+housewarming present for a couple who love coffee
+what documents do i need to renew my passport
+plan a rainy saturday with a bored teenager
+install the openai sdk in this node project
+how much does chatgpt plus cost per month
+add a chat bubble to the bottom right of our page
+swap the old anthropic api key for the new one
+pick a logo for our support bot from these three
+export my chatgpt conversation as a pdf
+rotate this 3d model 90 degrees in three.js
+calculate the sales agents commission for november
+rename our slack bot from helper to ruby
+add a created_at field to the data model in django
+the chat widget covers the cookie banner on mobile
+pip install langchain fails with a dependency conflict
+compare the claude pro and max plan prices
+write a thank you email to our estate agent
+change the bots avatar in discord
+job ad for a personal assistant to the director
+move the gemini key out of the code into .env
+compress this glb model so the page loads faster
+travel agent wants a deposit, write a reply asking for details
+make the ai button purple instead of blue
+where do i cancel my cursor subscription
+add an updated timestamp to the user model in prisma
+slides on the history of ai for my sons class
+translate our chatbot welcome banner into italian
+update the openai package to the latest version
+put last months ai tool invoices in a spreadsheet
+parse the user agent string to detect mobile browsers
+turn off the telegram bot notifications at night
+print my 3d model of a phone stand without supports
+schedule a call with the insurance agent for tuesday
+fix the typo in the chat window title
+list all car models we sold in 2023 by revenue
+send button in the chat widget is misaligned in firefox
+discord bot goes offline when i close my laptop
+summarize this news article about ai chips in three lines
+certificate for the teaching assistant who is leaving on friday
+delete my old chatgpt history from last year
+block the bot traffic from our google analytics report
+which keyboard shortcut opens the assistant panel in vs code
+make a org chart with the new support agents added

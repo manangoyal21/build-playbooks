@@ -3,6 +3,43 @@ name: checklist-judge
 description: Grade answers with an AI judge that answers a short list of yes/no questions instead of giving a 1-10 score. Use when writing a judge prompt, turning fuzzy criteria like "helpful" or "accurate" into checkable questions, building a rubric or checklist for grading, or when judge scores are noisy and disagree between runs or models.
 pitch: Swap 1-10 scores for yes/no checklist questions so different judges agree more and every fail says what went wrong.
 triggers: checklist, yes/no questions, binary questions, rubric, grading rubric, judge prompt, criteria, scoring guide, noisy scores, judge disagreement, likert scale, score variance
+asks:
+  - AI grader gives a different score each time for the same answer
+  - scores from 1 to 10 are random and tell me nothing
+  - turn vague quality criteria into yes or no questions
+  - make a checklist to grade replies
+  - define what a good answer means so it can be checked
+  - two graders never agree on the score
+  - grading is inconsistent between models
+  - explain why an answer failed, not just a number
+  - turn is it helpful or is it polite into something measurable
+  - everything gets 8 out of 10
+  - write a rubric for scoring AI replies
+  - pass or fail checks for answer quality
+  - Show which required parts each apology email leaves out
+  - Define what counts as an encouraging reply from our tutor
+  - Grade whether each lesson gives a hint without spoiling the answer
+  - Our review score hides whether replies offer a next step
+  - Tell me which parts of each product blurb need work
+  - What should graders look for in a clear pickup message
+  - Break a good handover note into things reviewers can spot
+  - Separate warm tone from clear instructions when grading welcome emails
+  - Show which safety reminders are missing from each generated flyer
+  - A perfect grade should require both an apology and a remedy
+  - I need graders to agree on what makes feedback actionable
+  - Grade meeting recaps on whether each task has an owner
+  - Tell me whether summaries miss the main point or the caveats
+  - Check every tutoring reply for a question the student can try
+  - What are concrete signs of a respectful rejection note
+  - Show how often drafts omit an unsubscribe line or clear offer
+  - Turn too pushy into something reviewers can spot in a pitch
+  - Flag each missing instruction in the generated return messages
+  - I want separate grades for plain language and useful examples
+  - Check generated trip emails for pickup details and emergency contacts
+  - Make clear what earns a pass on our intake reply review
+  - The grade should say whether the story has a real ending
+  - Break down why our appointment reminders are hard to follow
+  - How do I grade each part of a helpful code explanation
 papers:
   - 2403.18771 | CheckEval: A reliable LLM-as-a-Judge framework using checklists
   - 2303.16634 | G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment

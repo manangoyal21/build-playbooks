@@ -3,6 +3,44 @@ name: hallucination-and-citation-grounding
 description: Detect and reduce hallucinations in long-form LLM outputs using atomic claim verification, factored chain-of-verification, and citation grounding checks. Use when fact-checking generated text, adding source citations, reducing hallucinations, or verifying claim support against retrieved passages.
 pitch: Decompose drafts into atomic claims, run independent factored verification questions, and check both citation recall and precision against source passages.
 triggers: hallucination, fact checking, citation grounding, atomic facts, factscore, chain of verification, cove, source attribution, verify claims, entailment, unsupported claims, citation precision, citation recall
+asks:
+  - my chatbot makes stuff up
+  - AI invents facts that are not true
+  - my RAG app makes up citations
+  - sources it gives are fake or don't say that
+  - links and references it gives do not exist
+  - check every claim against the source document
+  - show where each sentence came from
+  - catch false statements in AI written reports
+  - summary contains things that were not in the original
+  - stop the AI lying
+  - add references to AI answers so users can trust them
+  - fact check what the model wrote
+  - bot tells customers wrong information about our product that is not in our docs
+  - The news recap turns a witness account into a confirmed fact
+  - Our sales draft credits a customer with savings they never reported
+  - The tutor gives a real textbook page that supports another answer
+  - This insurance summary leaves out a condition on the claimed coverage
+  - The property blurb claims parking is included but the lease disagrees
+  - The medical intake recap adds a symptom the patient never mentioned
+  - Our grant writer adds awards that are absent from our records
+  - The release notes describe a feature not in the change log
+  - A single footnote only backs half of what the paragraph says
+  - My meeting recap attributes a decision to the wrong speaker
+  - The assistant confuses a promised ship date with an actual delivery
+  - Our match report lists a player who never took the field
+  - The guide cites city rules that apply to a different district
+  - The AI quotes a witness using words absent from the interview
+  - The policy brief turns a proposal into a rule already in force
+  - The hiring recap credits the applicant with work done by colleagues
+  - The product comparison mixes facts from two versions of one device
+  - The article links to data but leaves the main claim unsupported
+  - The travel guide calls breakfast free but the listing says paid
+  - The finance recap says an invoice was paid without a receipt
+  - Mark the facts that only come from the press release
+  - The study summary makes the results sound true for everyone
+  - The shop description adds materials the supplier sheet never lists
+  - The case recap cites the right file but the wrong paragraph
 papers:
   - 2305.14251 | FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation
   - 2309.11495 | Chain-of-Verification Reduces Hallucination in Large Language Models

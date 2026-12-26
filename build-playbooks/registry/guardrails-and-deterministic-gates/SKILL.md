@@ -3,6 +3,45 @@ name: guardrails-and-deterministic-gates
 description: Enforce input and output safety policies, programmable dialogue rails, and executable guardrail code checks around LLM agents. Use when adding runtime safety filters, enforcing policy rails on prompts and responses, or building deterministic guardrail checks before an agent executes actions.
 pitch: Combine separate input-output safety classifiers, programmable dialogue rails, and executable guardrail code checks so agent actions follow policy deterministically.
 triggers: guardrails, programmable rails, input-output safeguard, safety classifier, policy enforcement, runtime guard, nemo guardrails, llama guard, guardagent, action safeguard, safety taxonomy, deterministic gate
+asks:
+  - stop the chatbot talking about certain topics
+  - keep the bot on topic
+  - block bad or offensive messages from users
+  - filter toxic or unsafe replies before users see them
+  - prevent the agent from deleting things without permission
+  - require approval before the agent does something dangerous
+  - hard limits on what the AI can do
+  - bot must never give medical or legal advice
+  - make the AI follow company policy every time
+  - stop people jailbreaking my bot
+  - stop the bot from promising refunds or discounts
+  - moderate what goes in and out of my chatbot
+  - agent must not spend money or send emails on its own
+  - bot swears at customers
+  - Keep customer card numbers out of replies shown in chat
+  - The travel bot must not book fares above the approved limit
+  - Only account owners should be able to change the billing address
+  - Prevent our homework helper from sending adult content to kids
+  - Do not let our hiring bot reject an applicant by itself
+  - The clinic assistant needs to stop the form for urgent symptoms
+  - Do not let the invoice reader approve its own payments
+  - Customers should not see employee notes in the order chat
+  - Keep incoming threats out of the tutoring chat
+  - Require a parent to confirm before the bot changes pickup plans
+  - The newsletter writer must never publish before an editor signs off
+  - Stop the staff helper from sharing salaries outside payroll
+  - Do not let a sales bot apply expired coupons
+  - Keep the coding helper from writing outside the project folder
+  - Block gift card orders above the daily limit even when requested
+  - Our help bot should lock account changes until identity is confirmed
+  - Make the rental assistant check age before handing over a reservation
+  - The repair bot must not dispatch anyone outside our service area
+  - Stop the forum assistant from posting replies with personal addresses
+  - The shop helper must check stock before promising same day pickup
+  - Guests should never be able to reschedule another guest through chat
+  - Keep the assistant from opening a second claim on one receipt
+  - Screen incoming photos before showing them to the classroom bot
+  - Block the ordering bot from substituting anything marked as an allergen
 papers:
   - 2310.10501 | NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails
   - 2312.06674 | Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations

@@ -3,6 +3,45 @@ name: agent-memory-design
 description: Design the memory of an AI agent so it remembers facts, past runs and lessons across sessions without overflowing its context window. Use when building agent memory, long-term memory, a memory store, context management for long chats, deciding what to keep in the prompt, retrieving past memories, or letting an agent learn from feedback between runs.
 pitch: Split agent memory into working, facts, past runs and rules, keep a small core in the prompt, retrieve the rest by recency, importance and relevance, and turn feedback into short written lessons.
 triggers: agent memory, long-term memory, memory store, context window, context management, remember across sessions, retrieval, memory stream, reflection, lessons, learn from feedback, episodic, semantic, procedural, working memory, summarize history
+asks:
+  - bot forgets what I told it
+  - agent doesn't remember users between sessions
+  - remember things from last week's conversation
+  - save user preferences so the assistant knows them next time
+  - conversation too long and it runs out of tokens
+  - chat history doesn't fit, what should I keep and what should I drop
+  - summarize old messages to save space
+  - assistant loses track of earlier messages in a long chat
+  - make the agent learn from its past mistakes
+  - it repeats an error I already corrected
+  - give my AI a long term memory
+  - where should an agent store facts about each customer
+  - user has to repeat themselves every time they come back
+  - token bill grows because we resend the whole chat history
+  - My tutor starts from lesson one after school holidays
+  - Our support bot suggests the repair we ruled out yesterday
+  - Can the trip planner carry open plans across new chats
+  - My writing assistant keeps using a nickname I replaced
+  - The shop helper offers wool again after my last return
+  - The intake helper asks returning patients for their usual pharmacy again
+  - Can the coding helper pick up where I left off yesterday
+  - My sales assistant needs to know which offers we already rejected
+  - The personal planner keeps bringing up a goal I dropped months ago
+  - Our coaching bot should remember progress even if the device changes
+  - The assistant recalls a practice quiz but loses my exam date
+  - My bot mixes what two family members told it in separate chats
+  - The invoice helper forgot our usual billing address after a restart
+  - Can our recruiter resume a paused candidate chat next month
+  - My homework helper still thinks I struggle with fractions after passing
+  - Long design chats lose the first decisions before we finish
+  - The game guide forgets which routes I explored last night
+  - Previous chats bury the one promise the bot needs to keep
+  - The home assistant should keep my new routine after I change it
+  - Can my news reader avoid suggesting stories I dismissed yesterday
+  - The event helper acts like our returning volunteers are all new
+  - My meal planner remembers breakfast but forgets long term food restrictions
+  - Our repair assistant forgets which parts worked in earlier visits
+  - My gardening bot should carry what worked last season into spring
 papers:
   - 2309.02427 | Cognitive Architectures for Language Agents (CoALA)
   - 2310.08560 | MemGPT: Towards LLMs as Operating Systems

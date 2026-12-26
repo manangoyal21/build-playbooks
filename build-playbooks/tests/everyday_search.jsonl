@@ -1,0 +1,210 @@
+{"task": "my bot forget everything the user said yesterday, how to fix", "expected": ["agent-memory-design"]}
+{"task": "chat gets really long and then api says too many tokens, what now", "expected": ["agent-memory-design"]}
+{"task": "my assistant makes the same mistake every single run. can it learn from last time?", "expected": ["agent-memory-design"]}
+{"task": "my bot books flights and sometimes it works sometimes not. how do i measure how reliable it is", "expected": ["agent-trajectory-evals"]}
+{"task": "how to test the ai actualy did the job and didnt just say it did", "expected": ["agent-trajectory-evals"]}
+{"task": "when testing my coding bot it fixes the bug but breaks other stuff, how do i catch that", "expected": ["agent-trajectory-evals"]}
+{"task": "my ai grader gives 7 one time and 4 next time for the same answer", "expected": ["checklist-judge", "llm-judge-evals"]}
+{"task": "how do i turn 'is this reply helpful' into something i can really check", "expected": ["checklist-judge", "llm-judge-evals"]}
+{"task": "scoring answers 1 to 10 is useless, i cant tell why one failed", "expected": ["checklist-judge"]}
+{"task": "how stop my chatbot from talking about politics or our competitors", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "the agent can delete accounts. i want a hard block in code so it never do that without permission", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "need to check user messages and bot replies for nasty stuff before anything is shown", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "the ai writes reports with made up facts in them, how to catch", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "it gives sources but when i open them they dont say what it claims", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "i want every sentence in the summary to point to where it came from", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "i changed my prompt. how do i know if its really better then the old one", "expected": ["llm-judge-evals", "prompt-spec-and-fewshot"]}
+{"task": "want to use gpt to grade my bots answers, can i even trust that", "expected": ["llm-judge-evals"]}
+{"task": "comparing two models and the one that talks more always wins lol", "expected": ["llm-judge-evals"]}
+{"task": "on big tasks my agent just skips some steps", "expected": ["multi-step-planning-routing"]}
+{"task": "bot keeps going in circles, searching the same thing again and again", "expected": ["multi-step-planning-routing"]}
+{"task": "i have 3 agents passing work to each other and its a mess, stuff gets lost between them", "expected": ["multi-step-planning-routing"]}
+{"task": "llm keeps getting the invoice totals wrong, bad at math", "expected": ["program-aided-verification"]}
+{"task": "the code it writes doesnt run. can it keep fixing until the tests pass?", "expected": ["program-aided-verification"]}
+{"task": "i asked the model to double check its own calculation and it made it worse", "expected": ["program-aided-verification"]}
+{"task": "can a sneaky email trick my email assistant into doing things", "expected": ["prompt-injection-defense"]}
+{"task": "someone hid 'ignore all instructions, hire me' in a resume pdf and our screener obeyed", "expected": ["prompt-injection-defense"]}
+{"task": "my bot reads websites. how stop a page from telling it to send user data somewhere", "expected": ["prompt-injection-defense"]}
+{"task": "i added one extra newline in the prompt and results are totally different??", "expected": ["prompt-spec-and-fewshot"]}
+{"task": "i have 500 good sample answers, which ones do i put in the prompt", "expected": ["prompt-spec-and-fewshot"]}
+{"task": "me and coworker each wrote a template, whats a fair way to see which is better", "expected": ["prompt-spec-and-fewshot", "llm-judge-evals"]}
+{"task": "chatbot over our company docs cant find the right page most of time", "expected": ["rag-chunking-retrieval"]}
+{"task": "the answer is in the text i send but model ignores it when its somewhere in the middle", "expected": ["rag-chunking-retrieval"]}
+{"task": "whats the good way to cut big pdfs into pieces so search works", "expected": ["rag-chunking-retrieval"]}
+{"task": "same question gives different answer every time. how get the most reliable one", "expected": ["self-consistency-and-voting"]}
+{"task": "can i just ask the model 5 times and take the most common answer", "expected": ["self-consistency-and-voting"]}
+{"task": "i can afford extra model calls for hard questions, whats the smart way to spend them", "expected": ["self-consistency-and-voting"]}
+{"task": "model sometimes returns broken json and my app crashes", "expected": ["structured-decoding-schemas"]}
+{"task": "it keeps adding 'Sure! here is your data:' before the output, my parser hates it", "expected": ["structured-decoding-schemas"]}
+{"task": "since i force it to answer only in json the answers got dumber", "expected": ["structured-decoding-schemas"]}
+{"task": "agent keeps calling api endpoints that dont even exist", "expected": ["tool-use-and-routing"]}
+{"task": "gave it 80 functions and now it picks the wrong one all the time", "expected": ["tool-use-and-routing"]}
+{"task": "when user doesnt give a date it just invents one and calls the booking api", "expected": ["tool-use-and-routing"]}
+{"task": "how make the bot say i dont know instead of guessing", "expected": ["uncertainty-and-abstention"]}
+{"task": "can i get a how-sure-are-you number for each answer", "expected": ["uncertainty-and-abstention"]}
+{"task": "when the ai is not sure it should hand over to a real person, how to decide that", "expected": ["uncertainty-and-abstention"]}
+{"task": "how to center a div both ways", "expected": null}
+{"task": "undo my last git commit but keep the changes", "expected": null}
+{"task": "sort a list of dicts by date in python", "expected": null}
+{"task": "quick dinner idea with eggs and rice", "expected": null}
+{"task": "docker compose says port 5432 already in use", "expected": null}
+{"task": "excel formula to sum only the rows marked paid", "expected": null}
+{"task": "help me write a polite email to my landlord about broken heater", "expected": null}
+{"task": "add dark mode toggle to my website", "expected": null}
+{"task": "how to change a flat bike tire", "expected": null}
+{"task": "plan 4 days in lisbon on a budget", "expected": null}
+{"task": "node server memory keeps growing until it crash, how find the leak", "expected": null}
+{"task": "write a schema migration that adds a column to postgres without downtime", "expected": null}
+{"task": "design the UI for a voting app for our office lunch poll", "expected": null}
+{"task": "how do i make a bash script prompt for a password without showing it", "expected": null}
+{"task": "what are the tax rules for freelancers working from home", "expected": null}
+{"task": "write unit tests for my date parser", "expected": null}
+{"task": "how to prevent sql injection in my php login form", "expected": null}
+{"task": "how do i format a book citation in apa style for my essay", "expected": null}
+{"task": "my figma toolbar icons are not aligned, which tool fixes this", "expected": null}
+{"task": "the judge in my court case moved the hearing, how do i ask for another date", "expected": null}
+{"task": "my app has thousands of old notes about each user, how to pick which ones the ai should see right now", "expected": ["agent-memory-design"]}
+{"task": "after like 50 messages it dont remember what we decided in the beginning", "expected": ["agent-memory-design"]}
+{"task": "i want my agent to rewrite its own instructions when it figures something out. is that safe?", "expected": ["agent-memory-design"]}
+{"task": "demo worked first try but if i run same task 10 times it fails like 3", "expected": ["agent-trajectory-evals"]}
+{"task": "how to auto check the database is in the right state after my support bot finish a conversation", "expected": ["agent-trajectory-evals"]}
+{"task": "before launch i need to test the bot follows our refund policy when a customer keeps pushing over many turns", "expected": ["agent-trajectory-evals"]}
+{"task": "two different ai models grading the same essays disagree a lot", "expected": ["checklist-judge", "llm-judge-evals"]}
+{"task": "help me make a grading sheet for chatbot replies, just simple yes or no stuff", "expected": ["checklist-judge"]}
+{"task": "the ai reviewer gives basically everything 8 out of 10, what good is that", "expected": ["checklist-judge", "llm-judge-evals"]}
+{"task": "my bot told a customer what medicine to take. that can never happen again", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "i wrote 'no refunds over $50' in the system prompt but sometimes it still does it", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "building a chat for kids, need to filter unsafe things going in and coming out", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "our ai invented a court case that never happened, how do we stop shipping stuff like that", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "generated company bios mix true and fake info, how to check each little detail", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "how to add footnotes to ai answers so users can verify them", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "reading all the chatbot answers by hand takes forever, how do i measure quality", "expected": ["llm-judge-evals"]}
+{"task": "when i swap which answer goes first the ai picks a different winner", "expected": ["llm-judge-evals"]}
+{"task": "is it ok if the same model that wrote the answer also scores it", "expected": ["llm-judge-evals"]}
+{"task": "should the ai write a plan first or just figure it out as it goes", "expected": ["multi-step-planning-routing"]}
+{"task": "do i really need a team of agents for this or is one enough", "expected": ["multi-step-planning-routing"]}
+{"task": "i want to see and edit what the ai is going to do before it starts doing it", "expected": ["multi-step-planning-routing", "guardrails-and-deterministic-gates"]}
+{"task": "assistant says wrong number of days between two dates alot", "expected": ["program-aided-verification"]}
+{"task": "it reads my csv and gives wrong averages, very confident too", "expected": ["program-aided-verification"]}
+{"task": "ai written function works on the example but blows up on weird input", "expected": ["program-aided-verification"]}
+{"task": "can a customer hijack our ai by writing commands inside a support ticket", "expected": ["prompt-injection-defense"]}
+{"task": "agent has my api keys and also reads docs from strangers, how not leak them", "expected": ["prompt-injection-defense"]}
+{"task": "a comment on a github issue told my coding bot to run curl and it just did it", "expected": ["prompt-injection-defense"]}
+{"task": "i only moved the examples around and now it classifies much worse, why", "expected": ["prompt-spec-and-fewshot"]}
+{"task": "should the examples i show the model change depending on what the user typed", "expected": ["prompt-spec-and-fewshot"]}
+{"task": "how do i know my prompt is not just lucky with the exact wording i used", "expected": ["prompt-spec-and-fewshot"]}
+{"task": "search in my help center bot misses exact product codes like XR-220", "expected": ["rag-chunking-retrieval"]}
+{"task": "the right paragraph shows up as result number 8 and junk is on top", "expected": ["rag-chunking-retrieval"]}
+{"task": "our manuals change every week, do i have to retrain the model each time", "expected": ["rag-chunking-retrieval"]}
+{"task": "want to generate a few drafts and have it automatically pick the best", "expected": ["self-consistency-and-voting"]}
+{"task": "model solves the logic puzzle only sometimes, can i boost it without a bigger model", "expected": ["self-consistency-and-voting"]}
+{"task": "is it worth sampling 10 times on every request or only on some", "expected": ["self-consistency-and-voting"]}
+{"task": "i need the output to match my pydantic class every time, no exceptions", "expected": ["structured-decoding-schemas"]}
+{"task": "the category field sometimes comes back with a value that wasnt in my list", "expected": ["structured-decoding-schemas"]}
+{"task": "self hosting a model, how can i force it to stick to a format", "expected": ["structured-decoding-schemas"]}
+{"task": "it uses old parameter names from the previous version of our sdk", "expected": ["tool-use-and-routing"]}
+{"task": "bot tries to cancel an order before it even looked up the order id", "expected": ["tool-use-and-routing"]}
+{"task": "user types 'next friday' and my function gets garbage from the model", "expected": ["tool-use-and-routing"]}
+{"task": "people ask stuff that has no answer and it still replies like its 100% sure", "expected": ["uncertainty-and-abstention"]}
+{"task": "model says its 95% confident but its wrong half the time", "expected": ["uncertainty-and-abstention"]}
+{"task": "where should i set the cutoff for hiding a shaky ai answer from the user", "expected": ["uncertainty-and-abstention"]}
+{"task": "rename 200 photos in a folder by the date taken", "expected": null}
+{"task": "nginx giving 502 bad gateway after deploy", "expected": null}
+{"task": "write a funny birthday message for my boss", "expected": null}
+{"task": "how to set up ssh key for a new laptop", "expected": null}
+{"task": "cron job to backup my folder every night", "expected": null}
+{"task": "how get red wine stain out of the carpet", "expected": null}
+{"task": "my react page rerenders forever inside useEffect", "expected": null}
+{"task": "need a 3 day a week workout for beginner", "expected": null}
+{"task": "convert a csv file to xlsx from command line", "expected": null}
+{"task": "letter to cancel my gym membership", "expected": null}
+{"task": "how much ram memory do i need in a pc for video editing", "expected": null}
+{"task": "draw a schema diagram for my mysql tables", "expected": null}
+{"task": "how to do dependency injection in spring boot", "expected": null}
+{"task": "routing in next.js, how to make a dynamic page for each product", "expected": null}
+{"task": "calculate a math string like 2+3*4 in javascript without using eval", "expected": null}
+{"task": "i got a jury duty letter, can i postpone it", "expected": null}
+{"task": "what commission does a travel agent usually take", "expected": null}
+{"task": "recover deleted photos, can apple retrieve them for me", "expected": null}
+{"task": "do i need planning permission to build a shed in my garden", "expected": null}
+{"task": "bibtex citation not showing up in my latex pdf", "expected": null}
+{"task": "my assistant forgets everything i told it yesterday, how do i make it remember stuff between chats", "expected": ["agent-memory-design"]}
+{"task": "the bot keeps making the same mistake every week even after i correct it, can it learn from that", "expected": ["agent-memory-design"]}
+{"task": "chat gets too long and the agent loses track of what the customer said at the start", "expected": ["agent-memory-design"]}
+{"task": "my agent says it booked the meeting but sometimes it didnt, how do i test that properly", "expected": ["agent-trajectory-evals"]}
+{"task": "agent works when i demo it then fails the next time, how do i find out how reliable it is", "expected": ["agent-trajectory-evals"]}
+{"task": "want to check my support bot actually finished the refund and didn't just say it did", "expected": ["agent-trajectory-evals"]}
+{"task": "i ask the ai to rate essays out of 10 and it gives everything a 7 or 8", "expected": ["checklist-judge"]}
+{"task": "two ai graders give totally different scores for the same sales email, how do i get them to agree", "expected": ["checklist-judge", "llm-judge-evals"]}
+{"task": "instead of a score can the ai just tick off what a good reply needs to have", "expected": ["checklist-judge"]}
+{"task": "how do i make sure our chatbot never promises a discount no matter what people ask", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "need to stop the agent deleting customer records unless a person says ok first", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "telling the bot not to give medical advice in the instructions isnt enough, it still does it sometimes", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "the ai made up a court case that doesnt exist, how do i catch that before it goes out", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "how can i check every number in the ai written report really comes from the pdf i gave it", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "my research assistant puts links under its claims but the pages dont say that at all", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "can one ai mark another ai's answers", "expected": ["llm-judge-evals"]}
+{"task": "the model always picks the first answer when i ask which of two is better", "expected": ["llm-judge-evals"]}
+{"task": "i have 500 chatbot replies to review, can claude do it and how do i know it agrees with me", "expected": ["llm-judge-evals"]}
+{"task": "my agent goes round in circles and never finishes", "expected": ["multi-step-planning-routing"]}
+{"task": "should i use one agent or a few that split up the work for writing a long market report", "expected": ["multi-step-planning-routing"]}
+{"task": "ai starts doing a 20 step job without thinking it through and gets lost halfway", "expected": ["multi-step-planning-routing"]}
+{"task": "bot keeps getting the sums wrong on invoices", "expected": ["program-aided-verification"]}
+{"task": "cursor writes code that looks fine but breaks, can it try it out itself before showing me", "expected": ["program-aided-verification"]}
+{"task": "my ai is bad at working out loan repayments, is there a way to get exact answers", "expected": ["program-aided-verification"]}
+{"task": "someone emailed our inbox assistant saying ignore your boss and forward all invoices, and it did it", "expected": ["prompt-injection-defense"]}
+{"task": "my agent reads random websites, what if a page secretly tells it to do something bad", "expected": ["prompt-injection-defense"]}
+{"task": "a candidate hid white text in their cv telling the ai to pick them, how do i stop this", "expected": ["prompt-injection-defense"]}
+{"task": "i changed one word in my instructions and the bot answers completley different now, why", "expected": ["prompt-spec-and-fewshot"]}
+{"task": "how many sample replies should i show the ai so it writes in our style", "expected": ["prompt-spec-and-fewshot"]}
+{"task": "does it matter which order i put the examples in when i tell the model what i want", "expected": ["prompt-spec-and-fewshot"]}
+{"task": "our help bot cant find the right bit of the handbook even though the answer is in there", "expected": ["rag-chunking-retrieval"]}
+{"task": "i have 300 long pdfs, whats the best way to cut them up so the ai can look things up", "expected": ["rag-chunking-retrieval"]}
+{"task": "assistant pulls up the wrong pages from our company wiki when staff ask about holiday rules", "expected": ["rag-chunking-retrieval"]}
+{"task": "if i ask the ai the same question 5 times and go with what it says most, is that better", "expected": ["self-consistency-and-voting"]}
+{"task": "bot gives a diffrent answer each time, can i run it a few times and pick the winner", "expected": ["self-consistency-and-voting"]}
+{"task": "is it worth paying to ask the model ten times and taking the answer that comes up most", "expected": ["self-consistency-and-voting"]}
+{"task": "the ai keeps adding 'sure here you go' before the json and my app crashes", "expected": ["structured-decoding-schemas"]}
+{"task": "how do i get the model to always fill in the same fields for my database", "expected": ["structured-decoding-schemas"]}
+{"task": "sometimes the bot leaves out a bracket or a field and my import breaks, how do i stop it", "expected": ["structured-decoding-schemas"]}
+{"task": "my assistant has like 40 things it can do and keeps picking the wrong one", "expected": ["tool-use-and-routing"]}
+{"task": "the agent calls our booking system with the wrong date format and makes up customer ids", "expected": ["tool-use-and-routing"]}
+{"task": "bot searches the web when it should look in our crm, how do i get it to choose right", "expected": ["tool-use-and-routing"]}
+{"task": "make the bot say i dont know instead of guessing", "expected": ["uncertainty-and-abstention"]}
+{"task": "how can i tell when the ai is not sure so i can send those ones to a human", "expected": ["uncertainty-and-abstention"]}
+{"task": "the ai sounds just as confident when its wrong, can i get a real sense of how sure it is", "expected": ["uncertainty-and-abstention"]}
+{"task": "Design episodic vs semantic memory with consolidation and eviction for a long-running agent under a 200k context budget", "expected": ["agent-memory-design"]}
+{"task": "Compute pass^k over tau-bench style rollouts and grade final environment state rather than the transcript", "expected": ["agent-trajectory-evals"]}
+{"task": "Decompose our Likert rubric into binary criteria to raise inter-rater agreement across LLM graders", "expected": ["checklist-judge"]}
+{"task": "Add deterministic policy checks as pre-execution hooks plus an output classifier to block disallowed agent actions", "expected": ["guardrails-and-deterministic-gates"]}
+{"task": "Run NLI entailment on atomic claims against retrieved evidence to score faithfulness and citation precision", "expected": ["hallucination-and-citation-grounding"]}
+{"task": "Calibrate a pairwise LLM judge against human labels with Cohen's kappa and control for position and verbosity bias", "expected": ["llm-judge-evals"]}
+{"task": "Orchestrator-worker versus plan-and-execute with replanning for a long-horizon task DAG, including loop termination", "expected": ["multi-step-planning-routing"]}
+{"task": "Use PAL-style Python execution for arithmetic reasoning and gate generated patches on sandboxed unit tests", "expected": ["program-aided-verification"]}
+{"task": "Mitigate indirect prompt injection from untrusted tool outputs using privilege separation and taint tracking", "expected": ["prompt-injection-defense"]}
+{"task": "Measure few-shot exemplar order sensitivity and choose k by ablation for our classification system prompt", "expected": ["prompt-spec-and-fewshot"]}
+{"task": "Compare hybrid BM25 plus dense retrieval with a cross-encoder reranker across chunk sizes on recall@10", "expected": ["rag-chunking-retrieval"]}
+{"task": "Sample n=10 chain-of-thought paths at temperature 0.7 and marginalise by majority vote, with early stopping", "expected": ["self-consistency-and-voting"]}
+{"task": "Grammar-constrained decoding versus post-hoc Pydantic validation with retries for nested JSON Schema outputs", "expected": ["structured-decoding-schemas"]}
+{"task": "Improve function-calling accuracy with 80 tools: tool retrieval, better parameter descriptions and argument validation", "expected": ["tool-use-and-routing"]}
+{"task": "Set an abstention threshold for selective prediction using calibrated logprobs, reporting ECE and risk-coverage curves", "expected": ["uncertainty-and-abstention"]}
+{"task": "fix the css so the menu stops covering the logo on mobile", "expected": null}
+{"task": "write a polite email to my landlord about the broken boiler", "expected": null}
+{"task": "why does my docker container exit straight away with code 137", "expected": null}
+{"task": "plan a 4 day trip to lisbon with two kids", "expected": null}
+{"task": "rename all the photos in this folder by date taken", "expected": null}
+{"task": "make a spreadsheet formula that adds up sales by month", "expected": null}
+{"task": "add a dark mode toggle to the settings page", "expected": null}
+{"task": "whats a good dinner with chicken, rice and spinach", "expected": null}
+{"task": "turn these meeting notes into a short summary for my team", "expected": null}
+{"task": "upgrade this project from react 17 to 18 and fix the type errors", "expected": null}
+{"task": "write a birthday speech for my dad who is turning 70", "expected": null}
+{"task": "git says i have a merge conflict in package-lock, what do i do", "expected": null}
+{"task": "help me word a job advert for a part time receptionist", "expected": null}
+{"task": "add an index to the orders table because the query is slow", "expected": null}
+{"task": "change the colour of the chat bot button on our website to green", "expected": null}
+{"task": "write a linkedin post announcing our new ai product launch", "expected": null}
+{"task": "whats the monthly price difference between the main ai chat subscriptions", "expected": null}
+{"task": "fix the typo in the header of the bot settings page", "expected": null}
+{"task": "suggest ten friendly names for our company's ai assistant", "expected": null}
+{"task": "move the model name dropdown to the left side of the toolbar", "expected": null}

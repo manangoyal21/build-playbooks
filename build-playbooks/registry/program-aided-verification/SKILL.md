@@ -3,6 +3,43 @@ name: program-aided-verification
 description: Offload arithmetic, logic, data calculations and code verification from LLM text guessing to deterministic runtimes, interpreters and test loops. Use when building reliable math or code pipelines, adding tool-verified self-correction, or replacing pure prompting with test-driven execution flows.
 pitch: Let the LLM write executable programs and tests, then offload calculation and self-correction to a deterministic interpreter or test runner instead of guessing in text.
 triggers: program-aided, code execution, python interpreter, tool-verified self-correction, deterministic verification, test-driven generation, math accuracy, code generation flow, critic loop, alphacodium, pal, execution feedback
+asks:
+  - the AI gets math wrong
+  - model adds up the numbers incorrectly
+  - wrong totals and percentages in AI answers
+  - make the AI calculate with code instead of guessing
+  - AI code doesn't run
+  - have the model run tests and fix its own code until they pass
+  - asking the model to check its own work doesn't help
+  - dates and currency conversions come out wrong
+  - AI makes arithmetic mistakes in financial reports
+  - generated SQL or scripts fail when I run them
+  - AI can't count or do percentages
+  - verify AI generated code really works
+  - The invoice helper rounds each line and the bill no longer balances
+  - My tutoring app marks the right fraction wrong when written differently
+  - Check that the generated spreadsheet formula works with blank cells
+  - The booking helper charges for an extra night at month end
+  - Make sure the code handles a folder with no files
+  - The payroll answer counts the lunch break as paid time
+  - The bot gives impossible savings after stacking two shop discounts
+  - The sales report counts repeat buyers as new customers
+  - The packing assistant gives a box size that cannot hold everything
+  - Check whether the diet summary totals match the listed servings
+  - Does the proposed database query return the rows I asked for
+  - The lesson bot accepts equations that fail when I plug numbers in
+  - Check the generated form works with names containing accented letters
+  - Our travel helper gets arrival times wrong on overnight flights
+  - Check that the code sample works without internet access
+  - The rent splitter leaves a penny missing from the final shares
+  - Find out whether the suggested fix handles the failing input
+  - The stock recap doubles quantities when one item has two labels
+  - Check that my generated schedule has no overlapping room bookings
+  - The estimate does not add in the last half hour
+  - Check if the generated code handles files larger than our examples
+  - The budget helper subtracts a credit twice on refunds
+  - The quote uses square feet even after I enter square meters
+  - Check if generated search filters include results on the cutoff date
 papers:
   - 2211.10435 | PAL: Program-aided Language Models
   - 2305.11738 | CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing

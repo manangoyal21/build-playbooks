@@ -41,6 +41,8 @@ name: <id>
 description: <what it does>. Use when <2-4 concrete triggers>.
 pitch: <one line, 200 characters or fewer, said after "Have you seen <id>?">
 triggers: <at least 3 comma-separated words or phrases a task might use>
+asks:
+  - <the problem as someone with no technical background would type it>
 papers:
   - <arXiv id> | <paper title>
 ---
@@ -57,6 +59,7 @@ papers:
 <What to do, who approves what.>
 ```
 
+- `asks` holds 10-30 everyday questions, one per line, such as `my bot forgets what I told it yesterday`. Search matches on them, so vary the wording and leave out method names.
 - Each rule says what to do, in plain words. A number in a rule (a count, a share, a score) must appear in that rule's quotes.
 - Steps turn the rules into an order of work. Name the rule a step rests on.
 - No em dashes. No names of people or customers. No claims the papers do not make.

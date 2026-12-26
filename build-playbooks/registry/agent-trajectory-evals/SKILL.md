@@ -3,6 +3,44 @@ name: agent-trajectory-evals
 description: Evaluate multi-step tool-calling AI agents using deterministic end-state checks, execution tests, multi-trial pass^k consistency, and failure-mode taxonomies. Use when testing multi-turn agents, evaluating tool trajectories, measuring agent reliability across trials, or building execution-based agent benchmarks.
 pitch: Grade multi-step agents by final environment state and unit tests rather than chat transcripts, and track pass^k consistency across repeated trials.
 triggers: agent trajectory, multi-step agent, tool-calling agent, pass^k, agent reliability, tau-bench, swe-bench, agentbench, end-state verification, database state check, multi-turn benchmark, execution-based benchmark, repeated trials
+asks:
+  - test my agent end to end
+  - agent works sometimes and fails other times, measure its success rate
+  - check the agent really finished the task and didn't just claim it did
+  - how do I know the agent did the right actions
+  - run the same agent task many times and count passes
+  - regression tests for an AI agent that uses tools
+  - benchmark my agent on real tasks before launch
+  - agent says done but nothing changed in the database
+  - measure how often my bot completes a booking correctly
+  - test a multi turn support bot with fake users
+  - coding agent fixes one thing and breaks another, how to test
+  - is my agent reliable enough for production
+  - see where and why agent runs fail
+  - Test whether the return bot puts the item back in stock
+  - Can I replay a whole password reset conversation before launch
+  - Check that revised appointments disappear from the old calendar slots
+  - How often does our assistant finish when customers change their minds
+  - Test if the invoice assistant leaves unrelated bills untouched
+  - Check that trial bookings reserve seats without charging twice
+  - Which test runs got stuck waiting for a user reply
+  - Can I test a conversation where the shipping service goes down
+  - Check whether the onboarding bot creates every required account
+  - I need test cases where customers change addresses mid request
+  - Our test report counts friendly replies as successful order changes
+  - Check if the travel bot leaves stray reservations after cancellation tests
+  - Can we measure successful transfers without trusting the chat log
+  - Are our practice runs passing only with one kind of customer
+  - How many practice orders end up packed for the correct address
+  - Test whether the rental bot restores availability after a declined payment
+  - How do I separate stuck runs from wrong updates in tests
+  - Check that our sample intake chats create no duplicate patient records
+  - Run the same exchange test with impatient and patient shoppers
+  - Our scheduling bot passes one test but fails the rest of the flow
+  - Do practice hiring chats leave candidates in the expected stage
+  - Test whether a changed meal order reaches the kitchen correctly
+  - Can trial runs catch policy mistakes even when the booking exists
+  - Check that simulated donation chats leave the right receipts on file
 papers:
   - 2406.12045 | tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains
   - 2310.06770 | SWE-bench: Can Language Models Resolve Real-World GitHub Issues?

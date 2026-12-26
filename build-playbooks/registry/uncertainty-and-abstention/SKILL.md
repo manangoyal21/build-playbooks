@@ -3,6 +3,43 @@ name: uncertainty-and-abstention
 description: Estimate LLM uncertainty in meaning space, calibrate confidence scores, and abstain when answers are unreliable or unanswerable. Use when teaching a model to say I do not know, adding confidence thresholds, detecting confabulations via semantic entropy, or designing selective abstention gates.
 pitch: Measure uncertainty in meaning space with semantic entropy, calibrate raw self-evaluation scores, and abstain whenever confidence drops below threshold.
 triggers: uncertainty estimation, semantic entropy, abstention, selective prediction, confidence calibration, say i do not know, unanswerable queries, confabulation detection, p(true), confidence threshold, refuse when unsure
+asks:
+  - make the bot admit when it is not sure
+  - AI should say I don't know instead of guessing
+  - bot sounds confident even when it is wrong
+  - show how confident the AI is in each answer
+  - hand over to a human when the AI is unsure
+  - bot answers questions it has no information about
+  - get a trust score for every reply
+  - when should the AI refuse to answer
+  - only answer when it is certain
+  - model is too sure of itself
+  - tell users when an answer might be wrong
+  - detect when the model is just guessing
+  - Leave the invoice number blank when the scan is hard to read
+  - The tutor needs to flag questions that have no single answer
+  - Do not pick a size when the shopper gives conflicting measurements
+  - Keep the address empty if the handwriting could say two things
+  - The intake bot should send unclear forms to a nurse for review
+  - How often are replies marked very likely actually right
+  - Wait for the guest to name the city before suggesting a station
+  - Our help assistant declines easy questions along with the hard ones
+  - When the clues point both ways the bot should not pick a label
+  - Mark a delivery estimate as tentative when tracking is out of date
+  - Can the news summary mark reports that are still disputed
+  - Leave the pickup time open when the email only says afternoon
+  - I need to know how many useful answers the bot holds back
+  - Let customers know when two different policies might apply
+  - Do not offer a translation when half the words are unreadable
+  - The screener should leave unclear job dates for a human to review
+  - My lab helper should flag notes where several readings seem plausible
+  - Can we save bad scans for review without blocking clear receipts
+  - The coding helper should say when an error message gives too little detail
+  - Our booking helper should ask whether Friday means this week or next
+  - Can the sales writer mark requests that lack enough detail to price
+  - Route unclear voice messages for review instead of assigning them blindly
+  - The chatbot labels almost everything low risk even when it misses details
+  - Show which parts of the trip answer could change with better details
 papers:
   - 2302.09664 | Semantic Uncertainty: Linguistic Invariances for Uncertainty Estimation in Natural Language Generation
   - 2207.05221 | Language Models (Mostly) Know What They Know

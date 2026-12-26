@@ -3,6 +3,44 @@ name: multi-step-planning-routing
 description: Choose and structure reliable multi-step agent planning patterns including Plan-and-Solve, interleaved ReAct traces, and multi-agent coordination safeguards. Use when designing agent orchestration, preventing missing-step or loop errors, choosing between planning and ReAct, or diagnosing multi-agent system failures.
 pitch: Match planning structure to task needs by pairing explicit upfront plans with grounded ReAct observations and explicit role, handoff, and verification contracts for multi-agent systems.
 triggers: multi-step planning, agent orchestration, react loop, plan and solve, multi-agent failure, agent coordination, task decomposition, reasoning traces, role specification, inter-agent misalignment, workflow architecture
+asks:
+  - agent gets lost on long tasks
+  - agent skips steps on a big job
+  - agent keeps looping and repeating the same action
+  - my agents don't work well together
+  - several agents hand work to each other and things get dropped
+  - should I use one agent or many agents
+  - split a big task into smaller steps for the AI
+  - agent stops halfway and never finishes
+  - agent starts doing things without a plan
+  - two agents do the same work twice
+  - agents argue or contradict each other
+  - how should agents pass work to each other
+  - agent forgets the goal in the middle of a long job
+  - The trip planner builds an itinerary before working out the budget
+  - Our lesson builder writes exercises before deciding what students should learn
+  - The campaign team bot picks a channel before knowing the audience
+  - Can the moving assistant adjust the rest when a mover cancels
+  - Our coding helper starts adding features before tracing the bug
+  - Let me approve the meal prep plan before the assistant starts
+  - The event bots disagree on who owns the final guest list
+  - The claims helper tackles easy chores before urgent ones
+  - Set up a workflow for turning meeting notes into assigned work
+  - Our launch assistant cannot move forward when a small task stalls
+  - The research helper gathers endless notes without writing the brief
+  - How should a lesson writer share unfinished work with its reviewer
+  - The home project helper needs to show what depends on permits
+  - My shopping assistant gives up the whole list when milk is unavailable
+  - One bot should gather interview notes and another should draft feedback
+  - The repair assistant keeps troubleshooting after the fault is fixed
+  - Our newsletter assistant needs to plan backward from the send date
+  - The schedule bot should rethink staffing when a shift is uncovered
+  - Can the party planner handle decorations and food at the same time
+  - The editor bot rewrites a section the writer is still drafting
+  - The relocation helper needs to recover when the first option fails
+  - How should the research and writing bots share what is missing
+  - Stop the onboarding assistant from starting training before picking a role
+  - The news assistant needs a clear point to stop gathering updates
 papers:
   - 2210.03629 | ReAct: Synergizing Reasoning and Acting in Language Models
   - 2305.04091 | Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models

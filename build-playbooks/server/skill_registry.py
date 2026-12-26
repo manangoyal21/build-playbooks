@@ -150,6 +150,7 @@ def load_skill(sid):
         "description": meta.get("description", ""),
         "pitch": meta.get("pitch", ""),
         "triggers": [t.strip() for t in triggers.split(",") if t.strip()],
+        "asks": [a for a in meta.get("asks") or [] if isinstance(a, str)] if isinstance(meta.get("asks"), list) else [],
         "papers": parse_papers(meta.get("papers")),
         "body": body.strip(),
         "rules": parse_rules(body),

@@ -3,6 +3,44 @@ name: rag-chunking-retrieval
 description: Design reliable RAG pipelines using hybrid BM25 plus dense retrieval, reranking, query classification, context repacking, and edge placement to avoid lost-in-the-middle degradation. Use when building retrieval-augmented generation, fixing missed or ignored retrieved chunks, choosing rerankers, or ordering long-context documents.
 pitch: Combine hybrid BM25 plus dense retrieval with reranking, query routing, and edge-positioned repacking so models attend to top passages instead of burying them in the middle.
 triggers: rag pipeline, retrieval-augmented generation, chunking, hybrid retrieval, reranking, lost in the middle, context ordering, bm25 dense search, document repacking, query classification, passage retrieval
+asks:
+  - search over my company documents gives bad answers
+  - bot can't find the right page in our docs
+  - chat with my PDFs returns the wrong section
+  - how should I split long documents for search
+  - answer is in the document but the AI misses it
+  - model ignores text in the middle of a long input
+  - help center bot pulls up unrelated articles
+  - too many search results confuse the model
+  - improve search quality for my knowledge base bot
+  - how big should the pieces of text be
+  - vector search misses exact names and product codes
+  - ask questions over thousands of files
+  - how many documents should I pass to the model
+  - Handbook search finds the main rule but leaves off the exception
+  - Questions about billing bring up installation notes ahead of payment help
+  - The archive search misses shortened versions of department names
+  - The catalog search finds accessories instead of the matching spare part
+  - My bot finds the old staff handbook ahead of the current one
+  - The answer needs a heading that got separated from its table
+  - Search for a flight rule ignores nearly identical wording in the guide
+  - The paperwork finder returns one half of a rule across pages
+  - Can simple greetings skip the slow document lookup in my chatbot
+  - Our recipe lookup prefers popular meals over the ingredient asked for
+  - The invoice search skips notes tucked under the charges table
+  - Search for a bus stop finds the right city but wrong route
+  - The tutor brings up whole textbooks for one glossary question
+  - My legal document search returns the cover page for every contract
+  - The assistant overlooks the matching rule among several repeated passages
+  - Can my helper look in the repair guide only when needed
+  - Search in the news archive ranks opinion pieces ahead of event reports
+  - Search cuts off the steps after finding the right repair heading
+  - Our benefits lookup sees vacation policy but misses local rules
+  - Looking up sneakers misses the shoe listings called trainers
+  - A short useful paragraph gets lost between lengthy background notes
+  - Our records search cannot find invoice numbers with different spacing
+  - The coding helper finds notes for the wrong release of our library
+  - The clinic FAQ lookup ranks general advice ahead of our opening hours
 papers:
   - 2307.03172 | Lost in the Middle: How Language Models Use Long Contexts
   - 2407.01219 | Searching for Best Practices in Retrieval-Augmented Generation

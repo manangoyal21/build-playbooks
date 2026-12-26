@@ -8,10 +8,13 @@ Combines three local signals (plus an optional dense-embedding hook):
      weighted concept vector space so paraphrases and synonyms match even with zero word overlap.
   3. Character n-gram (3/4-gram) TF-IDF cosine similarity over skill names and triggers to catch
      typos, compound words, and unseen inflections.
-  4. Optional dense vector cosine similarity when an external local `embed_fn` is provided.
+  4. Everyday-question matching: compares the query with the plain-language `asks` each skill lists,
+     so "my bot makes stuff up" finds the right skill without any technical word.
+  5. Optional dense vector cosine similarity when an external local `embed_fn` is provided.
 """
 from collections import Counter
 import math
+import os
 import re
 
 MIN_CORPUS_N = 5       # smooth IDF on tiny registries so shared domain terms keep weight
@@ -35,6 +38,78 @@ BROAD = {
     "pipeline", "workflow", "python", "error", "bug", "import", "variable", "function",
     "query", "plan", "mode", "mod", "valid",
 }
+
+# Method words that also have an everyday meaning ("court judge", "database schema"). On their own they
+# match a skill only when the query is also about an AI system.
+AMBIGUOUS_WORDS = (
+    "memory context window retrieval reflection lesson lessons feedback history management procedural working "
+    "store session sessions remember judge judgment grade grader score scores scoring compare comparison test tests "
+    "testing set human bias agreement evaluate evaluation criteria guide scale rating question questions yes no binary "
+    "variance prompt prompts format formatting template example examples selection order ordering features "
+    "injection data policy capability security control flow delimiter output outputs input tool tools use "
+    "api call calls routing catalog schema json parse parsing validation grammar structured structure generation "
+    "state machine finite restriction restrictions error errors fact facts checking check citation citations "
+    "source sources claim claims verify verification precision recall attribution support unsupported "
+    "vote voting majority best consensus sampling sample path paths verifier inference compute "
+    "code execution interpreter program math accuracy loop critic runtime driven aided deterministic "
+    "step steps multi planning coordination task tasks role roles failure trace traces architecture solve react "
+    "document documents passage pipeline query classification middle lost search rail rails safety safeguard "
+    "action gate guard classifier confidence threshold estimation unsure refuse answer answers know say "
+    "not note notes time times few small old last next each two three summarize calculate history "
+    "database trial trials turn repeated reliability benchmark end pal cove camel outlines"
+)
+
+# The query is about an AI system
+AI_CONTEXT = re.compile(
+    r"\b(ai|a\.i\.|llms?|gpt\S*|chatgpt|claude|gemini|llama|mistral|grok|copilot|openai|anthropic|chat ?bots?|bots?|"
+    r"agents?|agentic|assistants?|rag|language models?|fine-?tun\w*|embeddings?|tokens?|hallucinat\w*|"
+    r"answers|replies|outputs?|system prompts?|prompt(?:s|ed|ing)?(?! (?:for|the user|users?) )|(?:the|a|my|our|this|any|each|which|two|new|same) models?|"
+    r"models?(?='s| (?:to|is|says?|gives?|returns?|gets?|keeps?|makes?|answers?|outputs?|replies|picks?|ignores?|sometimes|calls?)))\b", re.I)
+
+# Everyday synonyms, applied only when comparing a query with a skill's `asks`
+EVERYDAY = {w: group for group, words in {
+    "@ai": "ai bot bots chatbot chatbots assistant llm llms gpt chatgpt claude gemini model models agent agents copilot it",
+    "@fake": "invent invents invented fabricate fabricates fabricated fake false lie lies lying untrue bogus imaginary hallucinate "
+             "hallucinates hallucinating hallucination hallucinations nonexistent",
+    "@wrong": "wrong bad incorrect incorrectly mistake mistakes error errors broken breaks break breaking fails fail failed "
+              "failing invalid crash crashes messed messy worse",
+    "@reply": "answer answers answered reply replies response responses output outputs result results",
+    "@source": "source sources citation citations cite cites cited reference references link links",
+    "@doc": "doc docs document documents pdf pdfs file files page pages article articles wiki manual manuals",
+    "@user": "user users customer customers client clients people person visitor visitors",
+    "@differ": "different differently differs changes change changed vary varies inconsistent random randomly",
+    "@again": "again repeat repeats repeating repeatedly loop loops looping circles stuck",
+    "@check": "check checks checking verify verifies verified confirm validate",
+    "@grade": "grade grades grading grader score scores scoring rate rates rating judge judges judging evaluate evals eval",
+    "@sure": "sure certain confident confidence unsure uncertain certainty",
+    "@guess": "guess guesses guessing guessed",
+    "@remember": "remember remembers forget forgets forgot forgotten forgetting memory memorize recall",
+    "@block": "block blocks blocking stop stops stopping prevent prevents avoid forbid never",
+    "@trick": "trick tricks tricked fool fooled hijack hijacks hacked hack hackers attacker attackers jailbreak jailbreaking "
+              "jailbreaks manipulate malicious sneaky hidden hid",
+    "@math": "math maths arithmetic calculation calculations calculate calculates numbers totals total sum sums percentages "
+             "percentage count",
+    "@tool": "tool tools function functions api apis endpoint endpoints",
+    "@many": "many several multiple hundreds thousands lots",
+    "@split": "split splits chunk chunks cut pieces piece divide",
+    "@find": "find finds search searches searching lookup retrieve retrieves",
+    "@skip": "skip skips skipped misses miss missing missed ignores ignore ignored",
+    "@chat": "chat chats conversation conversations session sessions messages message",
+    "@sample": "example examples sample samples",
+}.items() for w in words.split()}
+
+ASK_STOP = set("a an the is are am was were be been to of my our your his her i me we you he she they them this that these those "
+               "and or but so in on at for with from as do does did doesn don didn how what why can could should would will "
+               "just really very please help need want get gets got have has had im ive its lol now then when if there "
+               "here some any about into out up t s re ve ll".split())
+ASK_MIN_SIM = 0.6          # everyday-question similarity needed for a match
+ASK_ROW_MIN = 0.25         # how close the single closest question must be when the task does not mention AI
+ASK_MARGIN = 0.0           # the closest question must beat the closest unrelated request by this much
+NOTHING = "~unrelated"     # stands in for the unrelated requests among the skill ids
+ASK_WEIGHT = 10.0
+BAG_WEIGHT = 1.2
+BAG_PAIR = 0.6             # weight of a word pair against a single word
+BAG_NEW = 1.5              # weight of a query word that no question uses
 
 # Morphological and UK/US spelling aliases applied after suffix stemming
 ALIAS = {
@@ -336,6 +411,8 @@ NEGATIVE_PHRASES = (
     "heap allocation",
     "segfault",
     "valgrind",
+    "sql injection",
+    "dependency injection",
 )
 
 
@@ -356,6 +433,37 @@ def _stem(w):
 
 def tokens(text):
     return [_stem(w) for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 1]
+
+
+AMBIGUOUS = {_stem(w) for w in AMBIGUOUS_WORDS.split()}
+
+
+def _ask_terms(text):
+    """Everyday words and word pairs of one question, with synonyms folded together."""
+    low = re.sub(r"\b(mak(?:e|es|ing)|made)\s+((?:\w+\s+){0,3}?)up\b", r"invent \2", text.lower().replace("’", "'"))
+    low = re.sub(r"\b(?:do(?:es)? ?n'?o?t|dont|not) (?:know|exist)\b", lambda m: "unknowing" if "know" in m.group(0) else "nonexistent", low)
+    out, prev = [], None
+    for w in re.findall(r"[a-z0-9]+", low):
+        if w in ASK_STOP and w != "it":
+            continue
+        t = EVERYDAY.get(w) or _stem(w)
+        if t != prev:
+            out.append(t)
+            if prev and prev != "@ai" and t != "@ai":
+                out.append(prev + " " + t)
+        prev = t
+    return Counter(out)
+
+
+def _load_unrelated():
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "unrelated_requests.txt"), encoding="utf-8") as f:
+            return [line.strip() for line in f if line.strip() and not line.startswith("#")]
+    except OSError:
+        return []
+
+
+UNRELATED = _load_unrelated()
 
 
 def _build_term_to_concepts():
@@ -481,6 +589,27 @@ class HybridIndex:
                 emb_text = f"{name_text}. {pitch_text} {desc_text} {trig_text}".strip()
                 self.dense_vecs[sid] = _normalize_dense(embed_fn(emb_text))
 
+        ask_tf = {sid: [_ask_terms(a) for a in sk.get("asks") or []] for sid, sk in skills.items()}
+        if any(ask_tf.values()):
+            ask_tf[NOTHING] = [_ask_terms(a) for a in UNRELATED]
+        ask_df = Counter(t for rows in ask_tf.values() for tf in rows for t in tf)
+        n_asks = sum(len(rows) for rows in ask_tf.values())
+        self.ask_idf = {t: math.log(1 + n_asks / (1.0 + d)) for t, d in ask_df.items()}
+        self.ask_idf_new = math.log(1 + max(n_asks, 1) / 2.0)
+        # words that also turn up in unrelated requests say little on their own
+        self.common_words = AMBIGUOUS | {t for u in UNRELATED for t in tokens(u)}
+        self.ask_postings = {}
+        # all of a skill's questions together: which everyday words are typical of this skill
+        self.ask_bags = {sid: sum(rows, Counter()) for sid, rows in ask_tf.items() if rows}
+        bag_df = Counter(t for bag in self.ask_bags.values() for t in bag)
+        n_bags = len(self.ask_bags)
+        self.bag_idf = {t: math.log(1 + (n_bags - d + 0.5) / (d + 0.5)) for t, d in bag_df.items()}
+        for sid, rows in ask_tf.items():
+            for tf in rows:
+                vec = self._ask_vec(tf)
+                for t in vec:
+                    self.ask_postings.setdefault(t, []).append((sid, vec))
+
         n = len(self.doc_tf) or 1
         n_eff = max(n, MIN_CORPUS_N)
         self.avgdl = (sum(self.doc_len.values()) / n) or 1.0
@@ -506,6 +635,36 @@ class HybridIndex:
             self.concept_vecs[sid] = normed
             for c in normed:
                 self.concept_postings.setdefault(c, set()).add(sid)
+
+    def _ask_vec(self, tf):
+        # a word pair is a bonus on top of its two words, so it weighs less; so does the word "bot" or "AI"
+        return _normalize_sparse({t: self.ask_idf.get(t, self.ask_idf_new) * (0.5 if " " in t or t == "@ai" else 1.0)
+                                  for t in tf})
+
+    def _ask_similarity(self, query):
+        """{skill id: (score, closest)}. `closest` is the best single question, 0 to about 1.3. `score` adds how much
+        of the query the skill's questions cover together."""
+        terms = _ask_terms(query)
+        q = self._ask_vec(terms)
+        rows = {}
+        for t in q:
+            if t == "@ai":
+                continue
+            for sid, vec in self.ask_postings.get(t, ()):
+                rows.setdefault(sid, {})[id(vec)] = vec
+        out = {}
+        for sid, vecs in rows.items():
+            sims = sorted((_dot_sparse(q, v) for v in vecs.values()), reverse=True)
+            row = sims[0] + 0.15 * sum(sims[1:3])
+            out[sid] = (row, row)
+        weights = {t: self.bag_idf.get(t, BAG_NEW) * (BAG_PAIR if " " in t else 1.0) for t in terms if t != "@ai"}
+        total = sum(w for t, w in weights.items() if " " not in t or t in self.bag_idf) or 1.0
+        for sid, bag in self.ask_bags.items():
+            cover = sum(w * bag[t] / (bag[t] + 0.6) for t, w in weights.items() if t in bag) / total
+            if cover:
+                score, row = out.get(sid, (0.0, 0.0))
+                out[sid] = (score + BAG_WEIGHT * cover, row)
+        return out
 
     @staticmethod
     def _extract_concepts(weighted_texts):
@@ -534,6 +693,7 @@ class HybridIndex:
         for w in raw_words:
             q_words.setdefault(_stem(w), w)
 
+        phrase_hit = any(p in low for p in PHRASE_CONCEPTS)
         q_raw_concepts = self._extract_concepts([(low, 1.0)])
         q_concept_vec = _normalize_sparse({
             c: (1.0 + math.log(w)) * self.concept_idf.get(c, 1.0)
@@ -548,11 +708,17 @@ class HybridIndex:
 
         q_dense = _normalize_dense(self.embed_fn(query)) if self.embed_fn is not None else None
 
+        about_ai = bool(AI_CONTEXT.search(low))
+        ask_sims = self._ask_similarity(query)
+        row_needed = ask_sims.pop(NOTHING, (0.0, 0.0))[1] + ASK_MARGIN
+        if not about_ai:
+            row_needed = max(row_needed, ASK_ROW_MIN)
+
         # Candidate selection via inverted postings (full scan only when dense embedder is active)
         if q_dense is not None:
             candidates = self.doc_tf.keys()
         else:
-            candidates = set()
+            candidates = set(ask_sims)
             for t in q_words:
                 candidates.update(self.term_postings.get(t, ()))
             for c in q_concept_vec:
@@ -568,13 +734,15 @@ class HybridIndex:
             denom_base = k1 * (1 - b + b * dl / self.avgdl)
 
             # 1. Lexical BM25 over precomputed term frequencies
-            bm25, why, core_hits = 0.0, [], 0
+            bm25, why, core_hits, clear_hits = 0.0, [], 0, 0
             for t, orig in q_words.items():
                 f = tf.get(t, 0)
                 if not f:
                     continue
                 if t in self.cores[sid]:
                     core_hits += 1
+                if t not in self.common_words and (t in self.cores[sid] or t in TERM_CONCEPTS):
+                    clear_hits += 1
                 w_mult = 0.35 if t in BROAD else 1.0
                 bm25 += w_mult * self.idf[t] * f * (k1 + 1) / (f + denom_base)
                 why.append(orig)
@@ -609,7 +777,11 @@ class HybridIndex:
             sem_hit = c_sim >= CONCEPT_MIN_SIM and bool(shared_concepts)
             ng_hit = fuzzy_score > 0.0
             dense_hit = d_sim >= 0.45
-            if not (core_hit or sem_hit or ng_hit or dense_hit):
+            ask_sim, ask_row = ask_sims.get(sid, (0.0, 0.0))
+            ask_hit = ask_sim >= ASK_MIN_SIM and ask_row >= row_needed
+            if not (core_hit or sem_hit or ng_hit or dense_hit or ask_hit):
+                continue
+            if not (about_ai or clear_hits or ask_hit or dense_hit or phrase_hit):
                 continue
 
             score = (
@@ -618,10 +790,13 @@ class HybridIndex:
                 + (6.0 * c_sim if sem_hit else 0.0)
                 + (3.5 * fuzzy_score if ng_hit else 0.0)
                 + (6.0 * d_sim if dense_hit else 0.0)
+                + (ASK_WEIGHT * ask_sim if ask_hit else 0.0)
             )
             if score <= 0:
                 continue
 
+            if ask_hit:
+                why.append("~everyday-question")
             for _, cid in shared_concepts[:2]:
                 label = "~" + cid.split(":", 1)[-1].replace("_", "-")
                 if label not in why:

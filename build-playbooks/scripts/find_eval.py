@@ -1,7 +1,7 @@
 """Score find_paper_skill on test cases, offline. No model call, no network, nothing written.
 
-Each case file is JSON lines: {"task": "...", "expected": "<skill id>" or null, "note": "..."}.
-A case passes when the top hit is the expected id, or when expected is null and nothing is found.
+Each case file is JSON lines: {"task": "...", "expected": "<skill id>", ["<id>", "<id>"] or null, "note": "..."}.
+A case passes when the top hit is the expected id or one of them, or when expected is null and nothing is found.
 
   python3 -I scripts/find_eval.py ~/build-playbooks/cases/dev.jsonl ~/build-playbooks/cases/heldout.jsonl
   python3 -I scripts/find_eval.py --strict FILE...     # exit 1 if any case fails (used by tests)
@@ -52,13 +52,14 @@ def main(argv=None):
         for r in cases:
             hits = server.index.search(r["task"][:srv.MAX_TASK])
             top = hits[0][1] if hits else None
-            ok = top == r.get("expected")
+            want = r.get("expected")
+            ok = top in want if isinstance(want, list) else top == want
             ok_here += ok
             detail = ""
             if a.verbose or not ok:
                 top2 = [(round(sc, 2), sid, why[:4]) for sc, sid, why in hits[:2]]
                 detail = f"  {top2}"
-            print(f"{'PASS' if ok else 'FAIL'} expected {r.get('expected') or 'none'}, got {top or 'none'}: {r['task'][:70]}{detail}")
+            print(f"{'PASS' if ok else 'FAIL'} expected {(' or '.join(want) if isinstance(want, list) else want) or 'none'}, got {top or 'none'}: {r['task'][:70]}{detail}")
         print(f"{os.path.basename(path)}: {ok_here} of {len(cases)} passed")
         total += len(cases)
         passed += ok_here

@@ -3,6 +3,44 @@ name: prompt-spec-and-fewshot
 description: Reduce prompt brittleness by retrieving semantically similar few-shot examples, testing example ordering, and measuring performance spread across meaning-preserving prompt formats. Use when designing few-shot prompts, selecting in-context examples, stabilizing prompt sensitivity, or comparing prompt templates fairly.
 pitch: Retrieve semantically similar in-context examples, probe few-shot ordering sensitivity, and report performance spread across equivalent prompt formats instead of trusting one lucky template.
 triggers: few-shot prompting, in-context examples, prompt formatting, prompt sensitivity, example selection, example ordering, kate retrieval, prompt template, prompt variance, spurious prompt features
+asks:
+  - how do I write a better prompt
+  - small wording change gives completely different results
+  - which examples should I put in my prompt
+  - how many examples should the prompt have
+  - changing the order of examples changes the output
+  - prompt breaks when I move a line or add a space
+  - prompt works on one model but not another
+  - choose the best examples from my old data for the prompt
+  - teach the model my style by showing samples
+  - my prompt is fragile
+  - compare two prompt templates fairly
+  - model copies my examples too closely
+  - does formatting of the prompt matter
+  - My sales writer sounds formal despite the casual samples I give it
+  - The tutor overlooks the rule when I put examples above it
+  - Show my helper filled examples for the form it is reading
+  - The hiring bot favors whichever type of resume I show first
+  - How can I show the shop bot when to suggest a substitute
+  - Our email instructions work on complaints but not on praise
+  - The code helper follows the sample framework instead of the requested one
+  - The news writer drops context when I replace headings with bullets
+  - Need the intake bot to handle an empty line in instructions
+  - Travel answers get worse when my sample trips are all expensive
+  - The bot ignores the requested tone when examples all sound alike
+  - Our tutor needs examples for beginners and advanced students separately
+  - Can one set of instructions survive translation into simpler words
+  - My invoice reader handles examples from one vendor but not others
+  - The assistant treats an example name as part of the task
+  - Why does numbering my rules change which ones get followed
+  - The store bot learns size advice from the wrong kind of clothing
+  - My summary prompt treats capitalized headings like higher priority rules
+  - Show good ticket labels for complaints about both payment and delivery
+  - The writing assistant picks up typos from the samples I chose
+  - Example refund emails make all my shop replies sound like apologies
+  - Give the feedback bot useful models for short and long reviews
+  - Our translation prompt only works with the headings used in demos
+  - Can the tutor learn how much detail to give from worked examples
 papers:
   - 2104.08786 | Fantastically Ordered Prompts and Where to Find Them: Overcoming Few-Shot Prompt Order Sensitivity
   - 2101.06804 | What Makes Good In-Context Examples for GPT-3?

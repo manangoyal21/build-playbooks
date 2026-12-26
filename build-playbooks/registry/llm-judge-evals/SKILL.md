@@ -3,6 +3,45 @@ name: llm-judge-evals
 description: Design, run and report evals that use an AI judge (LLM-as-a-judge) to grade an agent's or model's answers, the way the research says works. Use when asked to evaluate an agent, set up evals, build or check an LLM judge, grade model answers, compare two models or prompts, or test a judge for bias. Not for writing the agent itself.
 pitch: A paper-backed way to build an AI judge for your evals, check it against people and test it for bias before you trust its numbers.
 triggers: evals, evaluation, evaluate agent, llm judge, ai judge, grader, grade answers, score outputs, compare models, compare prompts, a/b test prompts, judge bias, human agreement, test set, benchmark my agent
+asks:
+  - how do I know if my bot is any good
+  - is the new prompt better than the old one
+  - compare two models on my own questions
+  - use GPT to grade my chatbot's answers
+  - can I trust an AI to score another AI
+  - AI grader prefers longer answers
+  - grader picks whichever answer comes first
+  - set up quality checks for my AI answers
+  - measure answer quality automatically instead of reading them by hand
+  - did my last change make the bot worse
+  - which model should I use for my app
+  - does the AI grader agree with humans
+  - score a thousand chatbot replies without people
+  - track answer quality over time
+  - Set up a fair comparison of two sales email writers
+  - Does our reviewer reward apologies even when they dodge the question
+  - How should I sample real tutoring replies for a model review
+  - Is our automatic reviewer impressed by official sounding but empty claims
+  - Can I pick a cheaper writing bot without lowering copy quality
+  - Our rating tool likes replies from the model that powers it
+  - Compare welcome messages without letting flashy formatting decide the winner
+  - Does the scoring bot overlook awkward replies in translated chats
+  - What should our report say if the candidate models are tied
+  - Compare old and new lesson explanations before rolling out the update
+  - Keep easy help questions from hiding weak answers on tough ones
+  - Can I compare two news writers without favoring the familiar voice
+  - Find out if graders mistake formal wording for a better summary
+  - Spot grading bias against short answers written in simple English
+  - How should I reserve some real replies for a final review
+  - Does one poorly chosen example decide which tutor looks better
+  - Can we spot a quality drop after switching to a smaller model
+  - Will a fake badge make our automatic reviewer choose worse advice
+  - How can I tell whether my grading results apply beyond demos
+  - Compare support writers on routine questions and rare complaints fairly
+  - Should we trust our grader on topics our staff rarely review
+  - Show how close two writing bots are before I pick one
+  - The grader favors polished subject lines over useful email bodies
+  - How should I review the weakest generated answers before shipping
 papers:
   - 2306.05685 | Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
   - 2303.16634 | G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment

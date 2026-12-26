@@ -3,6 +3,42 @@ name: self-consistency-and-voting
 description: Improve LLM reliability by sampling diverse reasoning paths, aggregating answers via majority voting or universal self-consistency, and allocating test-time compute by prompt difficulty. Use when replacing greedy decoding with multi-sample voting, picking best-of-N outputs, or scaling test-time compute efficiently.
 pitch: Replace greedy single-path decoding with diverse multi-sample voting, universal consensus for free-form outputs, and difficulty-aware test-time compute allocation.
 triggers: self-consistency, majority voting, best-of-n, test-time compute, consensus sampling, universal self-consistency, diverse reasoning paths, verifier search, inference scaling, sample aggregation
+asks:
+  - answers change every time I ask
+  - ask the model several times and pick the most common answer
+  - get one reliable answer from many tries
+  - run it many times and choose the best one
+  - spend more compute only on hard questions
+  - model gets it right only some of the time, how to improve accuracy
+  - combine several AI answers into one
+  - is it worth calling the model more than once
+  - let several answers vote
+  - pick the best of ten drafts automatically
+  - same input gives different output each run
+  - The same essay gets labeled as praise or criticism on retries
+  - The ad writer needs a good headline even when early ideas are weak
+  - Our support bot lands on different ticket categories from identical notes
+  - I want stronger puzzle answers without slowing down easy clues
+  - The tutor sometimes finds the key idea and sometimes follows distractions
+  - Can tricky customer complaints get more thought than simple greetings
+  - The shortlist of similar products changes wildly even with identical needs
+  - One take on a messy email often misses the real request
+  - My story app needs a strong ending even when the opening is vague
+  - The writing helper offers incompatible themes for the same story notes
+  - I need consistent labels for slang in customer feedback
+  - The news bot picks different lead stories from an unchanged feed
+  - The recipe app can be slower for tricky ingredient swaps
+  - Our assistant keeps flip flopping between two meanings of the same review
+  - The translator sometimes nails the joke and sometimes misses it
+  - Can unusual survey comments get a second look without slowing everything
+  - I want one dependable topic for a note with several themes
+  - Our store bot tends to miss the main tradeoff in tricky product comparisons
+  - Can we improve tough interview question suggestions without paying more on simple ones
+  - The bot latches onto a different detail whenever it titles this story
+  - Reusing the same case notes changes the suggested department too often
+  - Help my recipe writer settle on a practical idea from odd leftovers
+  - How much extra waiting is worth it for better puzzle hints
+  - The assistant should stick to one sensible reading of ambiguous product feedback
 papers:
   - 2203.11171 | Self-Consistency Improves Chain of Thought Reasoning in Language Models
   - 2311.17311 | Universal Self-Consistency for Large Language Model Generation
