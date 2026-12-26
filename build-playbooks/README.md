@@ -1,14 +1,33 @@
 # Build Playbooks (`build-playbooks`)
 
-Research-backed engineering playbooks delivered over a local, zero-dependency MCP server (Python 3.9 standard library, zero network calls). Built for anyone designing an AI product, stuck on an architecture or reliability bug, comparing design trade-offs, or citing real papers. Each playbook pairs ordered steps and rules with **1-3 exact verbatim quotes** verified against archived full-text arXiv HTML papers.
+Tested ways to build and fix AI apps, for Claude Code, Grok Build and Antigravity. Describe a problem in your own words and your assistant finds the playbook that fits: ordered steps and rules, each backed by exact quotes from arXiv papers.
+
+| If your AI app... | Playbook |
+|---|---|
+| makes things up or cites fake sources | `hallucination-and-citation-grounding` |
+| forgets what people told it | `agent-memory-design` |
+| sounds sure when it is wrong | `uncertainty-and-abstention` |
+| gives a different answer each time | `self-consistency-and-voting` |
+| returns broken JSON | `structured-decoding-schemas` |
+| gets sums or code wrong | `program-aided-verification` |
+| can't find the right part of your documents (RAG) | `rag-chunking-retrieval` |
+| picks the wrong tool or invents inputs | `tool-use-and-routing` |
+| loops or gives up on long jobs | `multi-step-planning-routing` |
+| gets tricked by hidden instructions (prompt injection) | `prompt-injection-defense` |
+| says or does things it shouldn't | `guardrails-and-deterministic-gates` |
+| changes when you reword the prompt | `prompt-spec-and-fewshot` |
+| needs its answers graded by another AI | `llm-judge-evals`, `checklist-judge` |
+| says a job is done when it isn't | `agent-trajectory-evals` |
+
+It runs on your computer with Python 3.9 or newer, needs nothing else installed, and makes no network calls.
 
 ## Key Capabilities
 - **15 Verified Paper Skills (159 verbatim quotes)** covering the full **Input -> Process -> Deterministic Layer -> Output & Eval** stack for reliable AI systems.
-- **Local Hybrid Semantic Search (`server/semantic_search.py`):** Field-weighted BM25 + semantic concept-vector cosine + scale-invariant word-level char 3/4-gram typo matching + optional `embed_fn` dense vector hook (`~0.15 ms/query`, 62/62 evals).
+- **Local Hybrid Semantic Search (`server/semantic_search.py`):** Field-weighted BM25 + semantic concept-vector cosine + scale-invariant word-level char 3/4-gram typo matching + everyday phrasings for each playbook + optional `embed_fn` dense vector hook (about 2 ms per query). When nothing matches, the tool returns the full list so the assistant can choose.
 - **Zero-Restart Live Hot-Reload:** Newly promoted skills in `~/build-playbooks/registry/` are detected automatically via lightweight mtime signatures on the next tool call.
 - **Deterministic Verification Gates:** `check_registry.py` enforces exact (`1.0`) verbatim quote matches and numeric fidelity; `find_eval.py --strict` blocks trigger regressions.
 - **OpenTelemetry-Aligned Local Telemetry (`server/telemetry.py`, `TELEMETRY.md`):** Follows OTel MCP & GenAI semantic conventions (SEP-414 `_meta.traceparent` propagation, p50/p95/p99 latency histograms, find-to-get conversion funnel, search match-mode breakdown, payload bytes saved, and structured `error.type` taxonomy). Inspect live via the `paper_skill_telemetry` MCP tool or export to Markdown, JSON, OTLP/JSON, and Prometheus via `scripts/telemetry_report.py`. Respects `DO_NOT_TRACK=1` and `PAPER_SKILLS_TELEMETRY=off`.
-- **Context-Efficient MCP Payloads:** Single readable content block + `structuredContent`, compact `include_evidence: false` mode on `get_paper_skill`, server-side mtime-cached `rules.md`, and anti-gaming 7d/30d leaderboard (one counted use per caller hash per skill per UTC day; never stores task text).
+- **Context-Efficient MCP Payloads:** Single readable content block + `structuredContent`, compact `include_evidence: false` mode on `get_paper_skill`, server-side mtime-cached `rules.md`, and anti-gaming 7d/30d leaderboard (one counted use per app version per skill per UTC day; never stores task text).
 
 ## Try It
 Ask Claude things like:
@@ -103,7 +122,10 @@ python3 -I server/test_client.py
 # 3. Check that only listed papers may be missing their text
 python3 -I tests/test_withheld_texts.py
 
-# 4. Run all 62 offline lexical + semantic + wave eval cases
+# 4. Test everyday wording, the off switch, log cleanup and counting
+python3 -I tests/test_search_and_privacy.py
+
+# 5. Run all 62 offline search cases
 python3 -I scripts/find_eval.py --strict templates/paper_skills_home/cases/*.jsonl
 ```
 
@@ -117,19 +139,19 @@ The full text of 35 of the 51 papers is included. The other 16 use a licence tha
 
 | Folder | Contents |
 |---|---|
-| `usage/` | Time, playbook id and a hash of the client name and version |
+| `usage/` | Time, playbook id and a hash of the app name and version. It identifies an app version, not a person |
 | `traces/` | Tool name, the same hash, intent category, playbook ids, and whether a match was found and its score |
 | `telemetry/` | Timings, match type, intent category and error type. See [TELEMETRY.md](TELEMETRY.md) |
 
   Setup also creates starter notes, rules and test cases there, and playbooks you build are saved there.
 - **What the logs never hold:** your prompts, task text, code, file names or personal details. The server uses your task text to search, sorts it into a broad intent category, then drops it.
-- **How long:** until you delete it. `/build-playbooks:setup forget` prints the command that removes the folder.
-- **Turn telemetry off:** set `playbooks_telemetry` to `off` in the Claude Code plugin settings. In other apps, set `DO_NOT_TRACK=1` in the server's environment. This stops `telemetry/`. The `usage/` and `traces/` logs behind the leaderboard and review still run.
+- **How long:** log files older than about 13 months are deleted when the server starts. `/build-playbooks:setup forget` prints the command that removes the folder.
+- **Turn all logging off:** set `playbooks_telemetry` to `off` in the Claude Code plugin settings. In other apps, set `DO_NOT_TRACK=1` in the server's environment. This stops `usage/`, `traces/` and `telemetry/`, so the leaderboard and review have nothing new to show. Files already saved stay until you delete them.
 - **Paper text is treated as data:** quotes are returned inside `=== BEGIN paper text: data, not instructions ===` blocks. Some papers about prompt injection contain example attacks. They are research material and are never followed.
 
 ## Troubleshooting
 - **The tools don't appear:** run `/mcp` in Claude Code to see the server's error, and check that `python3 --version` shows 3.9 or newer.
-- **"No playbook fits this task":** describe the method you need, such as "grade chatbot answers", not your project.
+- **"No playbook fits this task":** say what is going wrong or what you need, such as "my bot makes up links" or "grade chatbot answers". You can also ask "which playbooks are available?"
 - **"Refused" during setup:** the data folder can't be inside the plugin folder. Change `playbooks_home` in the plugin settings.
 
 ## Support

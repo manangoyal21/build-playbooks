@@ -1,8 +1,8 @@
 {
   "name": "build-playbooks",
   "displayName": "Build Playbooks - Research-Backed AI Methods",
-  "version": "0.3.2",
-  "description": "Proven, research-backed engineering playbooks for anyone building AI products, stuck on an architecture or reliability bug, comparing design trade-offs, or citing real papers. Ships 15 verified methods (RAG, evals, guardrails, structured outputs, memory, prompt injection, agent trajectories; 159 verbatim arXiv quotes) over a local zero-dependency MCP server with hybrid semantic search and privacy-preserving OpenTelemetry intent telemetry.",
+  "version": "0.3.3",
+  "description": "Tested ways to fix and build AI apps, chatbots and agents: made-up facts and citations, lost memory, broken JSON, wrong tools, bad document search (RAG), prompt injection, weak prompts, evals and guardrails. 15 playbooks backed by exact quotes from arXiv papers, served by a local MCP server that makes no network calls.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Manan"

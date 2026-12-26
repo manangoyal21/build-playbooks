@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.3 - 2026-12-26
+- Search understands everyday wording. Each playbook lists the questions people really ask (`asks:` in its `SKILL.md`), and `server/unrelated_requests.txt` holds ordinary requests that should match nothing. On 45 everyday questions written separately and scored once, the right playbook came first for 34, up from 14. On 20 unrelated requests, search stayed quiet for 18, up from 14.
+- When nothing matches, `find_paper_skill` returns every playbook in `available`, so the assistant can choose. A match also lists `other_ids`.
+- Server instructions, tool descriptions and the main skill description now name the problems in plain words. Claude and Grok Build choose tools from this text.
+- `DO_NOT_TRACK=1` and the telemetry setting now stop all three logs. Before, `usage/` and `traces/` kept running.
+- The conversion rate counts searches followed by a read in the same session, so it cannot exceed 100%.
+- Intent labels match whole words. Reports say "app versions" instead of "callers", because the ID does not identify a person.
+- Log files older than about 13 months are deleted when the server starts.
+- `find_eval.py` accepts a list of expected ids. `check_registry.py` warns when a skill has no `asks`.
+- Added a root `LICENSE`, so GitHub shows the MIT License.
+
 ## 0.3.2 - 2026-12-26
 - Added Grok Build support: `.cursor-plugin/plugin.json`, `mcp.json` and a root `.cursor-plugin/marketplace.json`.
 - `repository` in the root `plugin.json` is now a plain URL. Grok Build could not load the plugin with the old format.

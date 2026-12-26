@@ -1,10 +1,10 @@
 # Build Playbooks and Auto-Ontology
 
-Two related projects for building reliable AI systems. Both run on the Python standard library (3.9 or newer), with nothing to install.
+Two related projects for building reliable AI systems: tested playbooks for AI apps that make things up, forget, return broken JSON, misuse tools or need evals, and a pipeline that repairs a knowledge graph. Both run on the Python standard library (3.9 or newer), with nothing to install.
 
 | Path | What it is |
 |---|---|
-| [`build-playbooks/`](build-playbooks/README.md) | A Claude Code, Grok Build and Antigravity plugin (v0.3.2). A local MCP server offers 15 engineering playbooks backed by quotes from arXiv papers. |
+| [`build-playbooks/`](build-playbooks/README.md) | A Claude Code, Grok Build and Antigravity plugin (v0.3.3). A local MCP server offers 15 engineering playbooks backed by quotes from arXiv papers. |
 | [`auto-ontology/`](auto-ontology/) | A prototype pipeline that takes a draft ontology, repairs it, removes claims its sources don't support, and exports JSON-LD and Turtle. |
 | [`Auto-Ontology-System-Architecture.md`](Auto-Ontology-System-Architecture.md) | The seven-layer design the prototype is based on. |
 
@@ -41,6 +41,7 @@ python3 -I tests/check_layout.py
 python3 -I server/check_registry.py --registry registry
 python3 -I server/test_client.py
 python3 -I tests/test_withheld_texts.py
+python3 -I tests/test_search_and_privacy.py
 python3 -I scripts/find_eval.py --strict templates/paper_skills_home/cases/*.jsonl
 ```
 
@@ -48,4 +49,4 @@ See [`TELEMETRY.md`](build-playbooks/TELEMETRY.md) for what the plugin records o
 
 ## License
 
-`build-playbooks/` and `auto-ontology/` are under the MIT License ([plugin](build-playbooks/LICENSE), [prototype](auto-ontology/LICENSE)). The papers the plugin quotes belong to their authors and keep their own licenses, listed in [`PAPER-SOURCES.md`](build-playbooks/registry/PAPER-SOURCES.md).
+This repository is under the [MIT License](LICENSE). The papers the plugin quotes belong to their authors and keep their own licenses, listed in [`PAPER-SOURCES.md`](build-playbooks/registry/PAPER-SOURCES.md).

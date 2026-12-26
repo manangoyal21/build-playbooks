@@ -10,7 +10,7 @@
     {
       "name": "build-playbooks",
       "source": "./build-playbooks",
-      "description": "15 research-backed playbooks for building reliable AI products: RAG, evals, agent memory, tool use, guardrails, prompt injection and more. Each one gives ordered steps and rules backed by exact quotes from arXiv papers, served by a local MCP server that makes no network calls."
+      "description": "Tested ways to fix and build AI apps, chatbots and agents: made-up facts and citations, lost memory, broken JSON, wrong tools, bad document search (RAG), prompt injection, weak prompts, evals and guardrails. 15 playbooks backed by exact quotes from arXiv papers, served by a local MCP server that makes no network calls."
     }
   ]
 }

@@ -1,4 +1,4 @@
-# Build Playbooks (`build-playbooks` v0.3.0) - Complete 15-Skill Compendium
+# Build Playbooks (`build-playbooks` v0.3.3) - Complete 15-Skill Compendium
 
 All 15 verified research-backed skills (159 verbatim arXiv quotes, 0 check_registry failures, 62/62 offline evals, Claude Marketplace directory validated).
 

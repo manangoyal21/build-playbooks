@@ -1,7 +1,7 @@
 {
   "name": "build-playbooks",
-  "version": "0.3.2",
-  "description": "Build Playbooks: proven research-backed engineering playbooks for anyone building AI products, stuck on architecture or reliability bugs, comparing trade-offs, or referencing papers (15 verified skills, 159 verbatim arXiv quotes, hybrid semantic MCP server, privacy-preserving OpenTelemetry intent telemetry).",
+  "version": "0.3.3",
+  "description": "Tested ways to fix and build AI apps, chatbots and agents: made-up facts and citations, lost memory, broken JSON, wrong tools, bad document search (RAG), prompt injection, weak prompts, evals and guardrails. 15 playbooks backed by exact quotes from arXiv papers, served by a local MCP server that makes no network calls.",
   "author": { "name": "Manan" },
   "homepage": "https://github.com/manangoyal21/build-playbooks",
   "license": "MIT",
@@ -9,7 +9,8 @@
   "keywords": [
     "mcp", "model-context-protocol", "ai-engineering", "playbooks", "best-practices",
     "design-patterns", "research", "papers", "evals", "rag", "guardrails", "agents",
-    "hallucination", "structured-outputs", "opentelemetry", "telemetry"
+    "hallucination", "structured-outputs", "prompt-injection", "prompt-engineering",
+    "agent-memory", "chatbot", "llm"
   ],
   "userConfig": {
     "playbooks_home": {
